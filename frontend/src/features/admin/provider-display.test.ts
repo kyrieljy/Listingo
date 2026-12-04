@@ -159,6 +159,8 @@ describe('provider business display', () => {
       aplus_detail_quality: candidates[1],
       aplus_mobile: candidates[2],
       aplus_mobile_quality: candidates[3],
+      clone: candidates[2],
+      clone_quality: candidates[3],
       image_edit: candidates[2],
       image_edit_quality: candidates[3],
     }
@@ -170,12 +172,13 @@ describe('provider business display', () => {
   it('groups routes into the requested major model categories', () => {
     const categories = groupProviderCategoriesByBusinessRoute(baseProviders())
 
-    expect(categories.map((category) => category.key)).toEqual(['suite', 'aplus', 'image_edit', 'video', 'llm'])
+    expect(categories.map((category) => category.key)).toEqual(['suite', 'aplus', 'clone', 'image_edit', 'video', 'llm'])
     expect(categories[0].groups.map((group) => group.key)).toEqual(['suite_fidelity', 'suite_layout'])
     expect(categories[1].groups.map((group) => group.key)).toEqual(['aplus_detail', 'aplus_mobile', 'aplus_detail_quality', 'aplus_mobile_quality'])
-    expect(categories[2].groups.map((group) => group.key)).toEqual(['image_edit', 'image_edit_quality'])
-    expect(categories[3].groups.map((group) => group.key)).toEqual(['video'])
-    expect(categories[4].groups.map((group) => group.key)).toEqual(['llm'])
+    expect(categories[2].groups.map((group) => group.key)).toEqual(['clone', 'clone_quality'])
+    expect(categories[3].groups.map((group) => group.key)).toEqual(['image_edit', 'image_edit_quality'])
+    expect(categories[4].groups.map((group) => group.key)).toEqual(['video'])
+    expect(categories[5].groups.map((group) => group.key)).toEqual(['llm'])
   })
 
   it('marks a route incomplete when any required provider is unavailable', () => {
@@ -238,8 +241,8 @@ describe('provider business display', () => {
   })
 
   it('keeps mobile admin navigation icon-only instead of wrapping labels vertically', () => {
-    expect(adminSource).toContain('.admin-nav>button { font-size: 0 !important; justify-content: center; }')
-    expect(adminSource).toContain('.admin-nav>button>.anticon { font-size: 18px; }')
+    expect(adminSource).toContain('.admin-nav-menu>button { font-size: 0 !important; justify-content: center; }')
+    expect(adminSource).toContain('.admin-nav-menu>button>.anticon { font-size: 18px; }')
   })
 
   it('shows runtime public asset base URL settings for video generation', () => {
@@ -321,7 +324,7 @@ describe('provider business display', () => {
     expect(adminSource).toContain('prompt_content:promptContent.value')
     expect(adminSource).toContain("runPromptTest('llm_output')")
     expect(adminSource).toContain("runPromptTest('full_chain')")
-    expect(adminSource).toContain("fullChainPromptCodes=['ecommerce-meta','ecommerce-video-meta-15s','aplus-meta']")
+    expect(adminSource).toContain("fullChainPromptCodes=['ecommerce-meta','ecommerce-video-meta-15s','aplus-meta','clone-style','clone-faithful']")
     expect(adminSource).toContain(':disabled="promptTesting||promptFullTesting||!promptSupportsFullChain"')
     expect(adminSource).toContain('prompt-test-workspace')
     expect(adminSource).not.toContain('v-model="promptTestInputs.preset"')

@@ -501,7 +501,7 @@ def provider_matches_route_definition(provider: Provider, route_key: str, defini
         return operation == "generate" and ("nano-banana" in family or family == "gpt-image-2")
     if route_key in {"suite_layout", "aplus_detail", "aplus_detail_quality"}:
         return operation == "generate" and family == "gpt-image-2"
-    if route_key in {"aplus_mobile", "aplus_mobile_quality", "image_edit", "image_edit_quality"}:
+    if route_key in {"aplus_mobile", "aplus_mobile_quality", "image_edit", "image_edit_quality", "clone", "clone_quality"}:
         return operation == "edit" and family == "gpt-image-2" and bool(config.get("supports_edit"))
     if route_key == "video":
         return operation == "video" and family == "seedance-2.0"
@@ -1737,7 +1737,11 @@ async def create_prompt_test_run(
         session.commit()
         session.refresh(run)
         kind, job_id = schedule
-        if kind == "generation":
+        if kind == "clone":
+            from backend.app.services.clone_jobs import run_clone_job
+            background_tasks.add_task(run_clone_job, job_id, request.app.state.session_factory,
+                                      request.app.state.settings, request.app.state.cipher)
+        elif kind == "generation":
             background_tasks.add_task(
                 run_generation_job,
                 job_id,

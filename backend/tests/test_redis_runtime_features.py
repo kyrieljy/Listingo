@@ -38,6 +38,7 @@ from backend.app.services.batch_jobs import (
 )
 from backend.app.services.image_text_edit import detect_text_lines_with_status
 from backend.app.services.metrics import increment_analytics_event_counters, realtime_metrics
+from backend.app.services.provider_catalog import MOLINK_IMAGE_CODES
 from backend.app.services.provider_routing import cached_provider_by_code
 from backend.app.services.runtime_cache import (
     active_prompt_version_id,
@@ -128,7 +129,7 @@ def test_runtime_optional_paths_fail_open_while_locks_fail_closed() -> None:
 
 def test_admin_updates_invalidate_provider_prompt_workflow_and_plan_caches(client) -> None:
     providers = client.get("/api/v1/admin/providers").json()
-    provider_payload = next(item for item in providers if item["code"] == "atlas-gpt-image-2-generate")
+    provider_payload = next(item for item in providers if item["code"] == MOLINK_IMAGE_CODES["speed", "generate"])
     with client.app.state.session_factory() as session:
         first = cached_provider_by_code(session, provider_payload["code"], client.app.state.runtime_state)
         assert first is not None
@@ -138,7 +139,7 @@ def test_admin_updates_invalidate_provider_prompt_workflow_and_plan_caches(clien
 
     response = client.patch(
         f"/api/v1/admin/providers/{provider_payload['id']}",
-        json={"label": "Atlas cached label"},
+        json={"label": "Updated cached label"},
     )
     assert response.status_code == 200, response.text
     invalidated_provider_version = client.app.state.runtime_state.cache_version(
@@ -147,7 +148,7 @@ def test_admin_updates_invalidate_provider_prompt_workflow_and_plan_caches(clien
     assert invalidated_provider_version != provider_version
     with client.app.state.session_factory() as session:
         fresh = cached_provider_by_code(session, provider_payload["code"], client.app.state.runtime_state)
-        assert fresh is not None and fresh.label == "Atlas cached label"
+        assert fresh is not None and fresh.label == "Updated cached label"
 
     prompt = client.get("/api/v1/admin/prompts").json()[0]
     version = client.post(

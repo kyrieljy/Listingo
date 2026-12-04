@@ -1,23 +1,20 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
-import { Background } from '@vue-flow/background'
-import { Controls } from '@vue-flow/controls'
-import { VueFlow } from '@vue-flow/core'
-import '@vue-flow/core/dist/style.css'
-import '@vue-flow/core/dist/theme-default.css'
 import {
   ApiOutlined, ArrowLeftOutlined, BarChartOutlined, BranchesOutlined, CheckCircleFilled, CodeOutlined, SafetyOutlined,
   CheckOutlined, CloseOutlined, FileTextOutlined, MinusOutlined, PlayCircleOutlined,
   PlusOutlined, SaveOutlined, SettingOutlined, ThunderboltOutlined, UploadOutlined, DashboardOutlined,
 } from '@ant-design/icons-vue'
+import CloneSourceEditor from '../workspace/CloneSourceEditor.vue'
+import { newCloneDraft, cloneReferences, cloneParsing } from '../workspace/clone-draft'
 import BrandLogo from '../../components/BrandLogo.vue'
 import CommercialCatalogPanel from './CommercialCatalogPanel.vue'
 import EnterpriseLeadsPanel from './EnterpriseLeadsPanel.vue'
 import { api, assistCopywriting, assistVideoCopywriting, userFacingApiErrorMessage } from '../../api/client'
 import UserImageHistory from './UserImageHistory.vue'
-import MonitoringDashboard from './MonitoringDashboard.vue'
+import LinkParserPanel from './LinkParserPanel.vue'
 import SensitiveWordsPanel from './SensitiveWordsPanel.vue'
 import {
   APLUS_MODULE_TOTAL_LIMIT,
@@ -55,6 +52,9 @@ import {
   type ProviderDisplayRecord,
 } from './provider-display'
 
+const MonitoringDashboard = defineAsyncComponent(() => import('./MonitoringDashboard.vue'))
+const WorkflowCanvas = defineAsyncComponent(() => import('./WorkflowCanvas.vue'))
+
 type Provider = ProviderDisplayRecord
 const route=useRoute(); const router=useRouter(); const section=computed(()=>String(route.params.section||'providers'))
 const providers=ref<Provider[]>([]); const selectedProvider=ref<Provider|null>(null); const providerOpen=ref(false); const apiKey=ref(''); const savingProvider=ref(false)
@@ -62,6 +62,16 @@ const providerGroups=ref<any[]>([]); const selectedProviderGroups=ref<Record<str
 const prompts=ref<any[]>([]); const promptDetail=ref<any>(null); const promptContent=ref(''); const promptNote=ref(''); const promptViewedVersionId=ref('')
 const promptTestInputs=ref({platform:'亚马逊',market:'美国',country:'美国',language:'英文',aspect_ratio:'1:1',selling_points:'便携保温水杯，适合通勤、健身和日常补水；杯身轻量，密封防漏，适合放入背包。',product_name:'便携保温水杯',product_info:'便携保温水杯，316 不锈钢内胆，杯身轻量，密封防漏，适合通勤、健身和户外短途使用。',instruction:'保持商品本体不变，把画面改成更适合移动端信息流的通勤生活场景。',text:'普通电商商品描述测试。',video_type:'UGC 种草',duration:15,resolution:'1080p',output_spec:'amazon_aplus_standard' as AplusOutputSpec,advanced_targets:['web'] as AplusAdvancedTarget[],target_audience:'20-35 岁通勤与健身人群'})
 const promptAplusModules=ref<AplusModuleSelection[]>([{name:'商品主视觉',count:1},{name:'卖点拆解',count:1},{name:'生活场景',count:1}])
+const promptCloneDraft=ref(newCloneDraft())
+const promptCloneSourceBusy=ref(false)
+const promptCloneReferences=computed(()=>{
+ const selected=cloneReferences(promptCloneDraft.value).filter(asset=>promptCloneDraft.value.selected.includes(asset.id))
+ const seen=new Set(selected.map(asset=>asset.sha256||asset.id))
+ return [...selected,...promptTestAssets.value.filter(asset=>{const key=asset.sha256||asset.id;if(seen.has(key))return false;seen.add(key);return true})]
+})
+const promptCloneProducts=computed(()=>promptCloneDraft.value.products)
+const promptCloneRequirements=ref('')
+const promptTestPreference=ref('speed')
 const promptTestAssets=ref<any[]>([]); const promptTestRuns=ref<any[]>([]); const promptTestResult=ref<any|null>(null)
 const promptTesting=ref(false); const promptFullTesting=ref(false); let promptTestPollTimer:ReturnType<typeof setTimeout>|null=null
 const promptAiWriting=ref(false); const promptAiSuggestion=ref(''); const promptAiWriteOpen=ref(false); const promptAiSuggestionEditing=ref(false)
@@ -125,7 +135,7 @@ const grantPlanGroups = computed(() => [
 ].map(group => ({ ...group, plans: grantPlans.value.filter(plan => plan.billing_cycle === group.cycle) }))
   .filter(group => group.plans.length))
 const selectedGrantPlan = computed(() => grantPlans.value.find(plan => plan.code === grantPlanCode.value))
-const nav=[{key:'providers',label:'模型配置',icon:ApiOutlined},{key:'ops-monitoring',label:'运维监控',icon:DashboardOutlined},{key:'business-metrics',label:'运营指标监控',icon:BarChartOutlined},{key:'users',label:'用户管理',icon:SettingOutlined},{key:'subscriptions',label:'商业化目录',icon:FileTextOutlined},{key:'enterprise-leads',label:'企业线索',icon:FileTextOutlined},{key:'payments',label:'支付订单管理',icon:FileTextOutlined},{key:'sms',label:'短信服务',icon:SettingOutlined},{key:'notifications',label:'站内信',icon:FileTextOutlined},{key:'provider-health',label:'中转站健康',icon:ThunderboltOutlined},{key:'workflow',label:'Workflow',icon:BranchesOutlined},{key:'prompts',label:'提示词资产',icon:CodeOutlined},{key:'sensitive-words',label:'敏感词',icon:SafetyOutlined},{key:'ocr',label:'OCR配置',icon:FileTextOutlined},{key:'logs',label:'执行日志',icon:FileTextOutlined},{key:'settings',label:'基础配置',icon:SettingOutlined}]
+const nav=[{key:'link-parsers',label:'链接解析管理',icon:ApiOutlined},{key:'providers',label:'模型配置',icon:ApiOutlined},{key:'ops-monitoring',label:'运维监控',icon:DashboardOutlined},{key:'business-metrics',label:'运营指标监控',icon:BarChartOutlined},{key:'users',label:'用户管理',icon:SettingOutlined},{key:'subscriptions',label:'商业化目录',icon:FileTextOutlined},{key:'enterprise-leads',label:'企业线索',icon:FileTextOutlined},{key:'payments',label:'支付订单管理',icon:FileTextOutlined},{key:'sms',label:'短信服务',icon:SettingOutlined},{key:'notifications',label:'站内信',icon:FileTextOutlined},{key:'provider-health',label:'中转站健康',icon:ThunderboltOutlined},{key:'workflow',label:'Workflow',icon:BranchesOutlined},{key:'prompts',label:'提示词资产',icon:CodeOutlined},{key:'sensitive-words',label:'敏感词',icon:SafetyOutlined},{key:'ocr',label:'OCR配置',icon:FileTextOutlined},{key:'logs',label:'执行日志',icon:FileTextOutlined},{key:'settings',label:'基础配置',icon:SettingOutlined}]
 const sectionTitle=computed(()=>nav.find((item)=>item.key===section.value)?.label||'运营后台')
 const adminSectionDescription=computed(()=>section.value==='ops-monitoring'?'按中转站、节点、业务链路和队列状态监控成功率、失败率与耗时':section.value==='business-metrics'?'观察用户画像、核心功能点击率、平台偏好、尺寸偏好、A+ 模块和视频类型表现':section.value==='providers'?'统一配置 LLM 与图片模型，密钥加密保存':section.value==='workflow'?'低代码节点画布、版本与启用校验':section.value==='prompts'?'唯一来源为用户上传 MD；Artflo 提示词不参与执行':section.value==='sensitive-words'?'运营维护敏感词清单与检测开关，覆盖套图、A+ 与视频文本的敏感信息预检':section.value==='ocr'?'管理 OCR 引擎、模型回退、噪声过滤和模型预热':section.value==='subscriptions'?'维护月付 / 年付套餐、企业联系套餐、补豆包与固定计费规则':section.value==='enterprise-leads'?'跟进匿名或登录提交的企业定制线索，并导出 CSV':section.value==='payments'?'查看订阅和补豆包订单的商品、金额与支付状态':section.value==='settings'?'配置视频 Live 模式所需的公网资源地址':'按任务、节点、模型与状态追踪执行链路')
 const adminUserStats=computed(()=>[{label:'用户总数',value:adminUsers.value.length},{label:'管理员',value:adminUsers.value.filter((user)=>user.role==='admin').length},{label:'正常账号',value:adminUsers.value.filter((user)=>user.status==='active').length},{label:'套餐数量',value:adminPlans.value.length}])
@@ -133,16 +143,17 @@ const paymentStats=computed(()=>[{label:'订单总数',value:adminOrders.value.l
 const providerCategories=computed(()=>groupProviderCategoriesByBusinessRoute(providers.value,selectedProviderGroups.value))
 const selectedProviderRoutes=computed(()=>selectedProvider.value?providerRoutesForCapability(selectedProvider.value.capability):[])
 const activeWorkflowVersion=computed(()=>workflowDetail.value?.versions?.find((item:any)=>item.id===workflowDetail.value.active_version_id)||workflowDetail.value?.versions?.[0])
-const fullChainPromptCodes=['ecommerce-meta','ecommerce-video-meta-15s','aplus-meta']
+const fullChainPromptCodes=['ecommerce-meta','ecommerce-video-meta-15s','aplus-meta','clone-style','clone-faithful']
 const promptSupportsFullChain=computed(()=>fullChainPromptCodes.includes(promptDetail.value?.code))
 const promptCanAiRewrite=computed(()=>['ecommerce-meta','ecommerce-video-meta-15s','aplus-meta','copywriting-assist','product-vision','content-safety-review'].includes(promptDetail.value?.code))
+const promptIsClone=computed(()=>['clone-style','clone-faithful'].includes(promptDetail.value?.code))
 const promptIsVideo=computed(()=>promptDetail.value?.code==='ecommerce-video-meta-15s')
 const promptIsAplus=computed(()=>promptDetail.value?.code==='aplus-meta')
 const promptPlatformChoices=computed(()=>promptIsVideo.value?videoPlatformOptions:promptIsAplus.value?aplusPlatformOptions:suitePlatformOptions)
 const promptMarketChoices=computed(()=>promptIsVideo.value?videoMarketOptions:promptIsAplus.value?aplusMarketOptions:suiteMarketOptions)
 const promptLanguageChoices=computed(()=>promptIsVideo.value?videoLanguageOptions:promptIsAplus.value?aplusLanguageOptions:suiteLanguageOptions)
 const promptCountryChoices=computed(()=>videoCountryOptions)
-const promptRatioChoices=computed(()=>promptIsVideo.value?(videoRatioOptions.filter((item)=>item.platform===promptTestInputs.value.platform).length?videoRatioOptions.filter((item)=>item.platform===promptTestInputs.value.platform):videoRatioOptions):suiteRatioOptions.map((value)=>({label:value,value})))
+const promptRatioChoices=computed(()=>promptIsClone.value?['reference','1:1','3:4','9:16','16:9','970:600','1464:600','600:450'].map(value=>({label:value==='reference'?'参考图比例':value,value})):promptIsVideo.value?(videoRatioOptions.filter((item)=>item.platform===promptTestInputs.value.platform).length?videoRatioOptions.filter((item)=>item.platform===promptTestInputs.value.platform):videoRatioOptions):suiteRatioOptions.map((value)=>({label:value,value})))
 const promptAplusAmazon=computed(()=>isAplusAmazon(promptTestInputs.value.platform))
 const promptAplusAvailableOutputSpecs=computed(()=>aplusOutputSpecs.filter((item)=>!item.amazonOnly||promptAplusAmazon.value))
 const promptAplusOutputTargets=computed(()=>buildAplusOutputTargets({platform:promptTestInputs.value.platform,market:promptTestInputs.value.market,language:promptTestInputs.value.language,category:String(promptTestInputs.value.category||''),productInfo:promptTestInputs.value.product_info,selectedModules:promptAplusModules.value,outputSpec:promptTestInputs.value.output_spec,advancedTargets:promptTestInputs.value.advanced_targets,dryRun:true}))
@@ -252,15 +263,15 @@ function togglePromptAplusModule(moduleName:string){if(promptAplusModuleCount(mo
 function incrementPromptAplusModule(moduleName:string){if(promptAplusSelectedTotal.value>=APLUS_MODULE_TOTAL_LIMIT){message.warning(`详情页模块最多生成 ${APLUS_MODULE_TOTAL_LIMIT} 张`);return}setPromptAplusModuleCount(moduleName,promptAplusModuleCount(moduleName)+1)}
 function decrementPromptAplusModule(moduleName:string){setPromptAplusModuleCount(moduleName,promptAplusModuleCount(moduleName)-1)}
 function togglePromptAplusAdvancedTarget(target:AplusAdvancedTarget){const exists=promptTestInputs.value.advanced_targets.includes(target);if(exists&&promptTestInputs.value.advanced_targets.length===1){message.warning('高级 A+ 至少选择 Web 或移动端中的一个');return}promptTestInputs.value.advanced_targets=exists?promptTestInputs.value.advanced_targets.filter((item)=>item!==target):[...promptTestInputs.value.advanced_targets,target]}
-function promptTestInputsPayload(){const code=promptDetail.value?.code;const asset_ids=promptTestAssets.value.map((asset:any)=>asset.id);const base={asset_ids,platform:promptTestInputs.value.platform,market:promptTestInputs.value.market,language:promptTestInputs.value.language,selling_points:promptTestInputs.value.selling_points,product_name:promptTestInputs.value.product_name,aspect_ratio:promptTestInputs.value.aspect_ratio,target_audience:promptTestInputs.value.target_audience};if(code==='ecommerce-video-meta-15s')return{...base,country:promptTestInputs.value.country,video_types:[promptTestInputs.value.video_type],duration:promptTestInputs.value.duration,resolution:promptTestInputs.value.resolution};if(code==='aplus-meta'){const moduleSelections=orderedAplusModuleSelections(promptAplusModules.value);return{asset_ids,platform:promptTestInputs.value.platform,market:promptTestInputs.value.market,language:promptTestInputs.value.language,product_info:promptTestInputs.value.product_info,module_selections:moduleSelections,selected_modules:moduleSelections.map((item)=>item.name),output_targets:promptAplusOutputTargets.value}};if(code==='product-vision')return{asset_ids,product_name:promptTestInputs.value.product_name,product_info:promptTestInputs.value.product_info,selling_points:promptTestInputs.value.selling_points};if(code==='edit-rewrite')return{instruction:promptTestInputs.value.instruction,original_prompt:{image_type:'主图',picture_requirement:'商品居中，保持外观、颜色、结构一致。',copywriting_requirements:'使用简洁标题。'}};if(code==='content-safety-review')return{subject:'prompt_test',text:promptTestInputs.value.text};return base}
-async function uploadPromptTestAsset(event:Event){const input=event.target as HTMLInputElement;const file=input.files?.[0];if(!file)return;const body=new FormData();body.append('file',file);try{const asset=(await api.post('/assets',body)).data;promptTestAssets.value=[...promptTestAssets.value,asset].slice(-3);message.success('样例商品图已上传')}catch(error:any){message.error(adminApiErrorMessage(error,'样例图上传失败'))}finally{input.value=''}}
+function promptTestInputsPayload(){const code=promptDetail.value?.code;const asset_ids=promptTestAssets.value.map((asset:any)=>asset.id);if(promptIsClone.value)return {asset_ids:promptCloneReferences.value.map(a=>a.id),import_ids:promptCloneDraft.value.imports.filter(item=>['succeeded','partial_failed'].includes(item.status)).map(item=>item.id),product_asset_ids:promptCloneProducts.value.map(a=>a.id),output_language:promptTestInputs.value.language,aspect_ratio:promptTestInputs.value.aspect_ratio,extra_requirements:promptCloneRequirements.value,model_preference:promptTestPreference.value};const base={asset_ids,platform:promptTestInputs.value.platform,market:promptTestInputs.value.market,language:promptTestInputs.value.language,selling_points:promptTestInputs.value.selling_points,product_name:promptTestInputs.value.product_name,aspect_ratio:promptTestInputs.value.aspect_ratio,target_audience:promptTestInputs.value.target_audience};if(code==='ecommerce-video-meta-15s')return{...base,country:promptTestInputs.value.country,video_types:[promptTestInputs.value.video_type],duration:promptTestInputs.value.duration,resolution:promptTestInputs.value.resolution};if(code==='aplus-meta'){const moduleSelections=orderedAplusModuleSelections(promptAplusModules.value);return{asset_ids,platform:promptTestInputs.value.platform,market:promptTestInputs.value.market,language:promptTestInputs.value.language,product_info:promptTestInputs.value.product_info,module_selections:moduleSelections,selected_modules:moduleSelections.map((item)=>item.name),output_targets:promptAplusOutputTargets.value}};if(code==='product-vision')return{asset_ids,product_name:promptTestInputs.value.product_name,product_info:promptTestInputs.value.product_info,selling_points:promptTestInputs.value.selling_points};if(code==='edit-rewrite')return{instruction:promptTestInputs.value.instruction,original_prompt:{image_type:'主图',picture_requirement:'商品居中，保持外观、颜色、结构一致。',copywriting_requirements:'使用简洁标题。'}};if(code==='content-safety-review')return{subject:'prompt_test',text:promptTestInputs.value.text};return base}
+async function uploadPromptTestAsset(event:Event){const input=event.target as HTMLInputElement;const file=input.files?.[0];if(!file)return;const body=new FormData();body.append('file',file);try{const asset=(await api.post('/assets',body)).data;promptTestAssets.value=promptIsClone.value?[...promptTestAssets.value,asset]:[...promptTestAssets.value,asset].slice(-3);message.success('样例商品图已上传')}catch(error:any){message.error(adminApiErrorMessage(error,'样例图上传失败'))}finally{input.value=''}}
 function removePromptTestAsset(id:string){promptTestAssets.value=promptTestAssets.value.filter((asset:any)=>asset.id!==id)}
 function promptAiTargetValue(){if(promptDetail.value?.code==='content-safety-review')return promptTestInputs.value.text;return promptIsAplus.value||promptDetail.value?.code==='product-vision'?promptTestInputs.value.product_info:promptTestInputs.value.selling_points}
 function setPromptAiTargetValue(value:string){if(promptDetail.value?.code==='content-safety-review')promptTestInputs.value.text=value;else if(promptIsAplus.value||promptDetail.value?.code==='product-vision')promptTestInputs.value.product_info=value;else promptTestInputs.value.selling_points=value}
 async function runPromptAiWrite(){if(!promptCanAiRewrite.value)return;promptAiWriting.value=true;try{const asset_ids=promptTestAssets.value.map((asset:any)=>asset.id);const text=promptAiTargetValue();const result=promptIsVideo.value?await assistVideoCopywriting({asset_ids,platform:promptTestInputs.value.platform,market:promptTestInputs.value.market,country:promptTestInputs.value.country,language:promptTestInputs.value.language,selling_points:text,video_types:[promptTestInputs.value.video_type],dry_run:false}):await assistCopywriting({asset_ids,platform:promptTestInputs.value.platform,market:promptTestInputs.value.market,language:promptTestInputs.value.language,selling_points:text,dry_run:false});promptAiSuggestion.value=result.selling_points;promptAiSuggestionEditing.value=false;promptAiWriteOpen.value=true}catch(error:any){message.error(adminApiErrorMessage(error,'AI 转写失败，请检查语言模型配置'))}finally{promptAiWriting.value=false}}
 async function regeneratePromptAiWrite(){await runPromptAiWrite()}
 function applyPromptAiSuggestion(){if(!promptAiSuggestion.value.trim())return message.warning('AI 转写内容为空，请重新生成');setPromptAiTargetValue(promptAiSuggestion.value.trim());promptAiWriteOpen.value=false;promptAiSuggestionEditing.value=false;message.success('AI 转写已确认回填')}
-async function runPromptTest(testType:'llm_output'|'full_chain'){if(!promptDetail.value)return;if(testType==='full_chain'&&!promptSupportsFullChain.value){message.warning('当前提示词只支持 LLM 输出测试');return}if(testType==='full_chain'&&!promptTestAssets.value.length){message.warning('完整链路测试至少需要上传一张样例商品图');return}const flag=testType==='full_chain'?promptFullTesting:promptTesting;flag.value=true;try{const run=(await api.post(`/admin/prompts/${promptDetail.value.id}/test-runs`,{test_type:testType,prompt_content:promptContent.value,inputs:promptTestInputsPayload()})).data;promptTestResult.value=run;await loadPromptTestRuns();message.success(testType==='full_chain'?'完整链路测试已开始':'LLM 试跑完成');if(testType==='full_chain')pollPromptTestRun(run.id)}catch(error:any){message.error(adminApiErrorMessage(error,'提示词测试失败'))}finally{flag.value=false}}
+async function runPromptTest(testType:'llm_output'|'full_chain'){if(!promptDetail.value)return;if(promptIsClone.value&&(promptCloneSourceBusy.value||cloneParsing(promptCloneDraft.value))){message.warning('请等待参考链接解析完成');return}if(promptIsClone.value&&!promptCloneReferences.value.length){message.warning('请选择至少一张参考图');return}if(testType==='full_chain'&&!promptSupportsFullChain.value){message.warning('当前提示词只支持 LLM 输出测试');return}if(testType==='full_chain'&&!(promptIsClone.value?promptCloneReferences.value.length:promptTestAssets.value.length)){message.warning('完整链路测试至少需要上传一张样例商品图');return}const flag=testType==='full_chain'?promptFullTesting:promptTesting;flag.value=true;try{const run=(await api.post(`/admin/prompts/${promptDetail.value.id}/test-runs`,{test_type:testType,prompt_content:promptContent.value,inputs:promptTestInputsPayload()})).data;promptTestResult.value=run;await loadPromptTestRuns();message.success(testType==='full_chain'?'完整链路测试已开始':'LLM 试跑完成');if(testType==='full_chain')pollPromptTestRun(run.id)}catch(error:any){message.error(adminApiErrorMessage(error,'提示词测试失败'))}finally{flag.value=false}}
 async function pollPromptTestRun(id:string){clearPromptTestPoll();try{const run=(await api.get(`/admin/prompt-test-runs/${id}`)).data;promptTestResult.value=run;await loadPromptTestRuns();if(['queued','running'].includes(run.status)){promptTestPollTimer=setTimeout(()=>pollPromptTestRun(id),2000)}else{message[run.status==='succeeded'?'success':'error'](run.status==='succeeded'?'后台测试已完成':run.error||'后台测试失败')}}catch{promptTestPollTimer=setTimeout(()=>pollPromptTestRun(id),3000)}}
 function promptTestTypeLabel(type:string){return type==='full_chain'?'完整链路':'LLM 输出'}
 function promptTestStatusLabel(status:string){return status==='succeeded'?'成功':status==='failed'?'失败':status==='partial_failed'?'部分失败':status==='running'?'运行中':'排队中'}
@@ -285,7 +296,7 @@ function ocrAutoPrewarmSummary(){const status=ocrSettings.value?.prewarm_status;
     <aside class="admin-nav">
       <p>配置中心</p>
       <nav class="admin-nav-menu" aria-label="后台导航">
-        <button v-for="item in nav" :key="item.key" :class="{active:section===item.key}" @click="go(item.key)">
+        <button v-for="item in nav" :key="item.key" :title="item.label" :aria-label="item.label" :class="{active:section===item.key}" @click="go(item.key)">
           <component :is="item.icon"/>{{ item.label }}
         </button>
       </nav>
@@ -294,6 +305,7 @@ function ocrAutoPrewarmSummary(){const status=ocrSettings.value?.prewarm_status;
     <main class="admin-main"><div class="admin-title"><div><h1>{{ sectionTitle }}</h1><p>{{ adminSectionDescription }}</p></div><div class="admin-title-actions"><span v-if="loading">加载中…</span></div></div>
       <MonitoringDashboard v-if="section==='ops-monitoring'" kind="ops" />
       <MonitoringDashboard v-else-if="section==='business-metrics'" kind="business" />
+      <LinkParserPanel v-else-if="section==='link-parsers'" />
       <section v-else-if="section==='users'" class="admin-module-shell">
         <div class="admin-module-hero">
           <div><span>USER ACCESS</span><h2>用户与身份</h2><p>角色、账号状态和套餐归属集中管理，管理员可为内部测试账号分配 Internal。</p></div>
@@ -486,7 +498,7 @@ function ocrAutoPrewarmSummary(){const status=ocrSettings.value?.prewarm_status;
           </div>
           <button @click="dryrunWorkflow"><PlayCircleOutlined/>Dryrun</button>
         </div>
-        <div class="flow-canvas"><VueFlow v-model:nodes="nodes" v-model:edges="edges" fit-view-on-init><Background pattern-color="#dad7ea" :gap="22"/><Controls/></VueFlow></div>
+        <div class="flow-canvas"><WorkflowCanvas v-model:nodes="nodes" v-model:edges="edges" /></div>
         <aside class="flow-inspector">
           <h3>Workflow 资产</h3>
           <p>{{ workflowDetail?.description }}。当前画布为只读执行链路视图，版本由后端种子与代码变更管理。</p>
@@ -515,23 +527,27 @@ function ocrAutoPrewarmSummary(){const status=ocrSettings.value?.prewarm_status;
           <div class="prompt-test-workspace">
             <section class="prompt-test-config">
               <section class="prompt-test-config-section">
-                <div class="prompt-test-section-title"><span>1</span><b>商品素材</b><small>{{ promptTestAssets.length }}/3</small></div>
-                <label class="prompt-test-upload"><UploadOutlined/><b>上传商品图</b><small>完整链路测试至少 1 张</small><input type="file" accept="image/*" @change="uploadPromptTestAsset"/></label>
+                <div class="prompt-test-section-title"><span>1</span><b>{{ promptIsClone?'参考图片':'商品素材' }}</b><small>{{ promptIsClone?promptCloneReferences.length:promptTestAssets.length }}{{ promptIsClone?' 张':'/3' }}</small></div>
+                <label class="prompt-test-upload"><UploadOutlined/><b>{{ promptIsClone?'上传参考图':'上传商品图' }}</b><small>{{ promptIsClone?'每张参考图独立分析并生成一张':'完整链路测试至少 1 张' }}</small><input type="file" accept="image/*" @change="uploadPromptTestAsset"/></label>
                 <div v-if="promptTestAssets.length" class="prompt-test-asset-grid">
                   <figure v-for="asset in promptTestAssets" :key="asset.id"><img :src="asset.url" :alt="asset.original_name"/><button @click="removePromptTestAsset(asset.id)">移除</button></figure>
                 </div>
               </section>
+              <section v-if="promptIsClone" class="prompt-test-config-section">
+                <CloneSourceEditor v-model="promptCloneDraft" entry="prompt_test" @busy="promptCloneSourceBusy=$event" />
+              </section>
               <section class="prompt-test-config-section">
-                <div class="prompt-test-section-title"><span>2</span><b>目标市场与语言</b><small>{{ promptSupportsFullChain?'支持完整链路':'仅 LLM 节点' }}</small></div>
+                <div class="prompt-test-section-title"><span>2</span><b>{{ promptIsClone?'复刻设置':'目标市场与语言' }}</b><small>{{ promptSupportsFullChain?'支持完整链路':'仅 LLM 节点' }}</small></div>
                 <div class="prompt-test-fields">
-                  <label>平台<select v-model="promptTestInputs.platform"><option v-for="value in promptPlatformChoices" :key="value" :value="value">{{ value }}</option></select></label>
-                  <label>市场<select v-model="promptTestInputs.market"><option v-for="value in promptMarketChoices" :key="value" :value="value">{{ value }}</option></select></label>
+                  <label v-if="!promptIsClone">平台<select v-model="promptTestInputs.platform"><option v-for="value in promptPlatformChoices" :key="value" :value="value">{{ value }}</option></select></label>
+                  <label v-if="!promptIsClone">市场<select v-model="promptTestInputs.market"><option v-for="value in promptMarketChoices" :key="value" :value="value">{{ value }}</option></select></label>
+                  <label v-if="promptIsClone">生成偏好<select v-model="promptTestPreference"><option value="speed">生成速度优先</option><option value="quality">生成质量优先</option></select></label>
                   <label>语言<select v-model="promptTestInputs.language"><option v-for="value in promptLanguageChoices" :key="value" :value="value">{{ value }}</option></select></label>
                   <label v-if="promptIsVideo">国家<select v-model="promptTestInputs.country"><option v-for="value in promptCountryChoices" :key="value" :value="value">{{ value }}</option></select></label>
-                  <label v-if="promptDetail?.code==='ecommerce-meta'||promptIsVideo">画面比例<select v-model="promptTestInputs.aspect_ratio"><option v-for="item in promptRatioChoices" :key="item.label" :value="item.value">{{ item.label }}</option></select></label>
+                  <label v-if="promptDetail?.code==='ecommerce-meta'||promptIsVideo||promptIsClone">画面比例<select v-model="promptTestInputs.aspect_ratio"><option v-for="item in promptRatioChoices" :key="item.label" :value="item.value">{{ item.label }}</option></select></label>
                   <label v-if="promptIsVideo">视频类型<select v-model="promptTestInputs.video_type"><option v-for="item in videoTypeOptions" :key="item.key" :value="item.key">{{ item.title }} · {{ item.subtitle }}</option></select></label>
-                  <label>商品名称<input v-model="promptTestInputs.product_name" placeholder="可选"/></label>
-                  <label>目标人群<input v-model="promptTestInputs.target_audience" placeholder="可选"/></label>
+                  <label v-if="!promptIsClone">商品名称<input v-model="promptTestInputs.product_name" placeholder="可选"/></label>
+                  <label v-if="!promptIsClone">目标人群<input v-model="promptTestInputs.target_audience" placeholder="可选"/></label>
                 </div>
               </section>
               <section v-if="promptIsAplus" class="prompt-test-config-section">
@@ -552,8 +568,9 @@ function ocrAutoPrewarmSummary(){const status=ocrSettings.value?.prewarm_status;
                 </div>
               </section>
               <section class="prompt-test-config-section">
-                <div class="prompt-test-section-title"><span>{{ promptIsAplus?'4':'3' }}</span><b>{{ promptIsAplus||promptDetail?.code==='product-vision'?'商品信息':promptDetail?.code==='edit-rewrite'?'修改指令':promptDetail?.code==='content-safety-review'?'审查文本':'卖点 / 测试文本' }}</b><button v-if="promptCanAiRewrite" type="button" :disabled="promptAiWriting" @click="runPromptAiWrite"><ThunderboltOutlined/>{{ promptAiWriting?'转写中...':'AI 转写' }}</button></div>
-                <label v-if="promptIsAplus||promptDetail?.code==='product-vision'" class="prompt-test-textarea"><textarea v-model="promptTestInputs.product_info" rows="7"/></label>
+                <div class="prompt-test-section-title"><span>{{ promptIsAplus?'4':'3' }}</span><b>{{ promptIsClone?'统一复刻要求（选填）':promptIsAplus||promptDetail?.code==='product-vision'?'商品信息':promptDetail?.code==='edit-rewrite'?'修改指令':promptDetail?.code==='content-safety-review'?'审查文本':'卖点 / 测试文本' }}</b><button v-if="promptCanAiRewrite" type="button" :disabled="promptAiWriting" @click="runPromptAiWrite"><ThunderboltOutlined/>{{ promptAiWriting?'转写中...':'AI 转写' }}</button></div>
+                <label v-if="promptIsClone" class="prompt-test-textarea"><textarea v-model="promptCloneRequirements" rows="7"/></label>
+                <label v-else-if="promptIsAplus||promptDetail?.code==='product-vision'" class="prompt-test-textarea"><textarea v-model="promptTestInputs.product_info" rows="7"/></label>
                 <label v-else-if="promptDetail?.code==='edit-rewrite'" class="prompt-test-textarea"><textarea v-model="promptTestInputs.instruction" rows="7"/></label>
                 <label v-else-if="promptDetail?.code==='content-safety-review'" class="prompt-test-textarea"><textarea v-model="promptTestInputs.text" rows="7"/></label>
                 <label v-else class="prompt-test-textarea"><textarea v-model="promptTestInputs.selling_points" rows="7"/></label>
@@ -976,8 +993,8 @@ function ocrAutoPrewarmSummary(){const status=ocrSettings.value?.prewarm_status;
   .admin-divider, .admin-top>strong { display: none; }
   .admin-top>button { white-space: nowrap; font-size: 11px; }
   .admin-nav>p { font-size: 0; }
-  .admin-nav>button { font-size: 0 !important; justify-content: center; }
-  .admin-nav>button>.anticon { font-size: 18px; }
+  .admin-nav-menu>button { font-size: 0 !important; justify-content: center; }
+  .admin-nav-menu>button>.anticon { font-size: 18px; }
   .admin-module-hero { display: grid; padding: 18px; }
   .admin-hero-metrics { min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .monitoring-toolbar { display: grid; grid-template-columns: 1fr; }

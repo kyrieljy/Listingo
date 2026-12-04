@@ -80,7 +80,7 @@ class BatchItemExecutor:
                 aplus_plan_job_id = item.aplus_plan_job_id
                 aplus_generation_job_id = item.aplus_generation_job_id
 
-            if business_type == "suite":
+            if business_type in {"suite", "clone"}:
                 await self._run_suite_item(generation_job_id)
             else:
                 aplus_generation_job_id = await self._run_aplus_item(

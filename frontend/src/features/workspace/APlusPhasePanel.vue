@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import ModelPreferencePicker from './ModelPreferencePicker.vue'
+import WorkspaceBatchEntry from './WorkspaceBatchEntry.vue'
+import WorkspaceGenerateButton from './WorkspaceGenerateButton.vue'
 import { computed, nextTick, onActivated, onBeforeUnmount, onMounted, ref, watch, type CSSProperties } from 'vue'
 import { message } from 'ant-design-vue'
 import backpackScene from '../../assets/listingo-demo-backpack-01.webp'
@@ -15,11 +17,11 @@ import {
   EyeOutlined,
   FileTextOutlined,
   LoadingOutlined,
+  MenuFoldOutlined,
   MinusOutlined,
   PlayCircleOutlined,
   PlusOutlined,
   ReloadOutlined,
-  RocketOutlined,
   ThunderboltOutlined,
 } from '@ant-design/icons-vue'
 import {
@@ -181,6 +183,48 @@ const aplusShowcaseCards = [
     description: '突出面料、防水、拉链和扣具等细节，形成可信的功能证明模块。',
   },
 ]
+
+const mobileConfigOpen = ref(false)
+const showcaseGallery = ref<HTMLElement | null>(null)
+const showcaseHover = ref<number | null>(null)
+const showcaseFocus = ref<number | null>(null)
+const showcaseTouch = ref<number | null>(null)
+const showcaseActive = computed(() => showcaseHover.value ?? showcaseFocus.value ?? showcaseTouch.value)
+
+function positionShowcaseGlow() {
+  const gallery = showcaseGallery.value
+  const activeIndex = showcaseActive.value
+  if (!gallery || activeIndex === null) return
+  const card = gallery.querySelectorAll<HTMLElement>('.aplus-showcase-card')[activeIndex]
+  if (!card) return
+  gallery.style.setProperty('--glow-center', `${card.offsetLeft + card.offsetWidth / 2}px`)
+  gallery.style.setProperty('--glow-width', `${card.offsetWidth + 108}px`)
+}
+
+watch(showcaseGallery, (gallery, _, onCleanup) => {
+  showcaseHover.value = showcaseFocus.value = showcaseTouch.value = null
+  if (!gallery) return
+  positionShowcaseGlow()
+  if (typeof ResizeObserver === 'undefined') return
+  const observer = new ResizeObserver(positionShowcaseGlow)
+  gallery.querySelectorAll('.aplus-showcase-card').forEach(card => observer.observe(card))
+  onCleanup(() => observer.disconnect())
+}, { flush: 'post' })
+watch(showcaseActive, positionShowcaseGlow, { flush: 'post' })
+
+function activateShowcaseCard(event: MouseEvent, index: number) {
+  if (!(event instanceof PointerEvent) || event.pointerType !== 'touch') return
+  showcaseTouch.value = index
+  const gallery = showcaseGallery.value
+  const card = event.currentTarget
+  if (gallery && card instanceof HTMLElement && gallery.scrollWidth > gallery.clientWidth) {
+    gallery.scrollTo({
+      left: card.offsetLeft - 5,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
+}
+
 
 const uploadLimitReached = computed(() => assets.value.length >= PRODUCT_IMAGE_UPLOAD_LIMIT)
 const amazonPlatform = computed(() => isAplusAmazon(form.value.platform))
@@ -895,6 +939,7 @@ async function generateImages() {
     return
   }
   clearBatchAplusResults()
+  mobileConfigOpen.value = false
   const planPayload = {
     ...buildAplusPlanPayload(assets.value.map((asset) => asset.id), form.value),
     copywriting_record_id: appliedCopywritingId.value,
@@ -1267,6 +1312,7 @@ function downloadAplusBatchGroup(group: BatchAplusResultGroup, format: DownloadF
 }
 
 function startNewTask() {
+  mobileConfigOpen.value = false
   watermarkOverride.value = null
   clearBatchAplusResults()
   assets.value = []
@@ -1299,7 +1345,10 @@ defineExpose({ openHistoryJob, openBatchSelection, startNewTask, dryRun })
 </script>
 
 <template>
-  <aside class="config-panel aplus-config-panel">
+  <button type="button" class="mobile-config-trigger" :aria-expanded="mobileConfigOpen" aria-controls="aplus-config" @click="mobileConfigOpen = true"><MenuFoldOutlined />参数</button>
+  <div v-if="mobileConfigOpen" class="mobile-scrim" @click="mobileConfigOpen = false" />
+  <aside id="aplus-config" class="config-panel aplus-config-panel" :class="{ 'mobile-open': mobileConfigOpen }" @keydown.esc="mobileConfigOpen = false">
+    <WorkspaceBatchEntry :locked="!authStore.canUseBatchGeneration" :hint="batchHostingHint" @open="onBatchHostingEntryClick" @close="mobileConfigOpen=false" />
     <section class="form-section">
       <div class="section-title"><span>1</span><strong>上传商品图</strong><em>最多 {{ PRODUCT_IMAGE_UPLOAD_LIMIT }} 张</em></div>
       <label class="upload-zone" :class="{ disabled: uploadLimitReached || uploading }">
@@ -1315,14 +1364,6 @@ defineExpose({ openHistoryJob, openBatchSelection, startNewTask, dryRun })
         </div>
       </div>
       <button v-if="authStore.isAdmin && !assets.length" class="sample-button" type="button" @click="useSample">使用 Listingo 演示商品</button>
-          <a-tooltip :title="batchHostingHint">
-            <button
-              class="sample-button batch-hosting-entry"
-              type="button"
-              :class="{ 'batch-hosting-locked': !authStore.canUseBatchGeneration }"
-              @click="onBatchHostingEntryClick"
-            >批量生成托管</button>
-          </a-tooltip>
     </section>
 
     <section class="form-section">
@@ -1389,7 +1430,7 @@ defineExpose({ openHistoryJob, openBatchSelection, startNewTask, dryRun })
 
     <div class="panel-footer aplus-actions">
       <button v-if="aplusTaskActive" class="secondary-action cancel-action" :disabled="cancelling" @click="cancelGeneration"><CloseOutlined />{{ cancelling ? '取消中' : '取消任务' }}</button>
-      <button class="generate-button" :disabled="planning || generating || !canPlan" @click="generateImages"><RocketOutlined />{{ planning ? '生成方案中' : generating ? '生成图片中' : `生成图片 ${plannedResultCount} 张` }}</button>
+      <WorkspaceGenerateButton :count="plannedResultCount" :busy="planning || generating" :disabled="!canPlan" @generate="generateImages" />
     </div>
   </aside>
 
@@ -1529,8 +1570,13 @@ defineExpose({ openHistoryJob, openBatchSelection, startNewTask, dryRun })
           <span>LISTINGO A+ KIT</span>
           <strong>用商品图生成可上架的详情页模块</strong>
         </header>
-        <div class="aplus-showcase-gallery">
-          <article v-for="card in aplusShowcaseCards" :key="card.title" class="aplus-showcase-card" tabindex="0">
+        <div ref="showcaseGallery" class="aplus-showcase-gallery" :class="{ 'has-current': showcaseActive !== null }"
+          @pointerleave="showcaseHover = null" @focusout="showcaseFocus = null">
+          <article v-for="(card, index) in aplusShowcaseCards" :key="card.title"
+            class="aplus-showcase-card" :class="{ 'is-current': index === showcaseActive }"
+            tabindex="0" :aria-current="index === showcaseActive ? 'true' : undefined"
+            @pointerenter="$event.pointerType !== 'touch' && (showcaseHover = index)"
+            @click="activateShowcaseCard($event, index)" @focus="showcaseFocus = index">
             <img :src="card.image" :alt="card.title" decoding="async" :fetchpriority="card.eyebrow === 'ASSET' ? 'high' : 'low'" />
             <span class="aplus-showcase-badge">{{ card.eyebrow }}</span>
             <div class="aplus-showcase-copy">

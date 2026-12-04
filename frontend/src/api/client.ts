@@ -111,6 +111,9 @@ api.interceptors.response.use(
 )
 
 export type Asset = {
+  variant_labels?: string[]
+  variant_only?: boolean
+  sha256?: string
   id: string
   original_name: string
   url: string
@@ -203,7 +206,7 @@ export type WorkspaceConfig = {
   max_provider_concurrency: number
 }
 
-export type BatchBusinessType = 'suite' | 'aplus'
+export type BatchBusinessType = 'suite' | 'aplus' | 'clone'
 export type BatchItem = {
   id: string
   index: number

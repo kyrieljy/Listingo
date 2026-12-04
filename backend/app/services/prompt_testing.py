@@ -74,7 +74,7 @@ from backend.app.services.video_jobs import (
 
 LLM_TEST_TYPE = "llm_output"
 FULL_CHAIN_TEST_TYPE = "full_chain"
-FULL_CHAIN_PROMPT_CODES = {"ecommerce-meta", "ecommerce-video-meta-15s", "aplus-meta"}
+FULL_CHAIN_PROMPT_CODES = {"ecommerce-meta", "ecommerce-video-meta-15s", "aplus-meta", "clone-style", "clone-faithful"}
 TERMINAL_STATUSES = {"succeeded", "failed", "partial_failed"}
 
 
@@ -103,6 +103,7 @@ def _active_prompt_version(session: Session, code: str) -> PromptVersion:
 
 def _assets_for_inputs(session: Session, inputs: dict[str, Any]) -> list[Asset]:
     asset_ids = [str(item) for item in inputs.get("asset_ids", []) if str(item)]
+    asset_ids += [str(item) for item in inputs.get("product_asset_ids", []) if str(item)]
     if not asset_ids:
         return []
     assets = session.scalars(select(Asset).where(Asset.id.in_(asset_ids))).all()
@@ -227,10 +228,27 @@ async def _run_llm_test(
     inputs: dict[str, Any],
     cipher: ApiKeyCipher,
 ) -> None:
+    references = inputs.get("asset_ids") or []
+    if prompt.code in {"clone-style", "clone-faithful"} and len(references) > 1:
+        results = []
+        for index, reference in enumerate(references, start=1):
+            await _run_llm_test(session, run, prompt, {**inputs, "asset_ids": [reference]}, cipher)
+            results.append(dict(index=index, reference_asset_id=reference, status=run.status,
+                                raw_output=run.raw_output, parsed_output=_json_loads(run.parsed_output_json, {}),
+                                provider_code=run.provider_code, error=run.error))
+        succeeded = sum(item["status"] == "succeeded" for item in results)
+        run.status = "succeeded" if succeeded == len(results) else "partial_failed" if succeeded else "failed"
+        run.progress = 100
+        run.raw_output = "\n\n".join(item["raw_output"] for item in results)
+        run.parsed_output_json = _json_dumps({"items": results})
+        run.error = None if succeeded == len(results) else "部分参考图分析失败" if succeeded else "参考图分析失败"
+        return
     llm_default = _enabled_provider(session, "llm", "default")
     llm_fallback = _enabled_provider(session, "llm", "fallback")
     assets = _assets_for_inputs(session, inputs)
     image_paths = _asset_paths(assets)
+    if prompt.code in {"clone-style", "clone-faithful"}:
+        image_paths = _asset_paths([asset for ident in [*(inputs.get("asset_ids") or [])[:1], *(inputs.get("product_asset_ids") or [])] for asset in assets if asset.id == ident])
     system_prompt, user_prompt, response_format = _build_llm_test_prompts(prompt, run.prompt_content_snapshot, inputs, assets)
     run.status = "running"
     run.progress = 20
@@ -267,6 +285,21 @@ def _build_llm_test_prompts(
     assets: list[Asset],
 ) -> tuple[str, str, str | None]:
     code = prompt.code
+    if code in {"clone-style", "clone-faithful"}:
+        from backend.app.services.clone_jobs import clone_item_aspect_ratio, NO_TEXT_RULE
+        references = inputs.get("asset_ids") or []
+        products = inputs.get("product_asset_ids") or []
+        if not references or len(products) > 3 or set(references) & set(products):
+            raise ValueError("请选择参考图，商品原图最多三张且与参考图分开")
+        reference = next(asset for asset in assets if asset.id == references[0])
+        fields = dict(has_product_image=bool(products), product_image_count=len(products),
+                      replicate_type="电商商品图", output_language=inputs.get("output_language") or "保持原文",
+                      aspect_ratio=clone_item_aspect_ratio({"aspect_ratio": inputs.get("aspect_ratio") or "reference"}, reference),
+                      selling_points="", extra_requirements=inputs.get("extra_requirements") or "")
+        system = prompt_content
+        for key, value in fields.items():
+            system = system.replace("{{" + key + "}}", str(value))
+        return system + NO_TEXT_RULE, "请按模板输出最终编辑指令。输入字段：" + json.dumps(fields, ensure_ascii=False), None
     if code == "ecommerce-meta":
         payload = _suite_payload({**inputs, "asset_ids": [asset.id for asset in assets] or inputs.get("asset_ids") or ["prompt-test-placeholder"]}, dry_run=False)
         image_plan = (
@@ -471,6 +504,33 @@ def create_full_chain_prompt_test_run(
     run = create_prompt_test_run_record(prompt, payload)
     session.add(run)
     session.flush()
+    if prompt.code in {"clone-style", "clone-faithful"}:
+        from backend.app.services.clone_contract import CloneCreate
+        from backend.app.services.clone_creation import create_clone_job_record
+        from backend.app.services.job_creation import TaskCreationError
+        data = CloneCreate(import_ids=["admin-prompt-test"], reference_asset_ids=payload.inputs["asset_ids"],
+                           product_asset_ids=payload.inputs.get("product_asset_ids") or [],
+                           clone_mode=prompt.code.removeprefix("clone-"),
+                           output_language=payload.inputs.get("output_language") or "保持原文",
+                           aspect_ratio=payload.inputs.get("aspect_ratio") or "reference",
+                           model_preference=payload.inputs.get("model_preference") or "speed",
+                           extra_requirements=payload.inputs.get("extra_requirements") or "")
+        owners = {asset.user_id for asset in assets}
+        if len(owners) != 1 or None in owners:
+            raise ValueError("测试参考图与商品原图必须属于同一账号")
+        try:
+            # References are explicit test uploads, while model routing and validation use the real clone creator.
+            data.import_ids = payload.inputs.get("import_ids") or []
+            job = create_clone_job_record(session, data, user_id=next(iter(owners)), admin_test=True)
+        except TaskCreationError as exc:
+            raise ValueError(str(exc)) from exc
+        params = json.loads(job.params_json)
+        params.update(_admin_prompt_content=payload.prompt_content, _admin_test_run_id=run.id)
+        job.params_json = _json_dumps(params)
+        job.is_admin_test = True
+        run.status, run.progress = "running", 3
+        run.related_job_type, run.related_job_id = "generation", job.id
+        return run, ("clone", job.id)
     if prompt.code == "ecommerce-meta":
         job = _create_suite_admin_test_job(session, payload, prompt, run)
         return run, ("generation", job.id)

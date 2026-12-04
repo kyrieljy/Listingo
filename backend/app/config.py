@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import urlparse
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     database_pool_recycle_seconds: int = Field(default=1800, ge=30)
     testing: bool = False
     production: bool = False
+    background_workers_enabled: bool = True
     bootstrap_admin_phone: str = "18928268686"
     global_dry_run: bool = True
     public_asset_base_url: str = ""
@@ -69,6 +70,12 @@ class Settings(BaseSettings):
     rate_limit_max_size: int = Field(default=10_000, ge=1)
     rate_limit_cleanup_interval_seconds: int = Field(default=30, ge=1)
     max_upload_bytes: int = 15 * 1024 * 1024
+    parser_page_interval_seconds: float = Field(default=2,ge=0,le=30)
+    parser_cache_ttl_seconds: int = Field(default=600,ge=0,le=3600)
+    parser_cooldown_seconds: int = Field(default=300,ge=1,le=3600)
+    parser_http_proxy_url: SecretStr | None = None
+    parser_use_system_proxy: bool = True
+    parser_native_browser: bool = True
     session_ttl_seconds: int = Field(default=60 * 60 * 8, ge=60)
     refresh_ttl_seconds: int = Field(default=60 * 60 * 24 * 30, ge=60)
     cookie_secure: bool = False

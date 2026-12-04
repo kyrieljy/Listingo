@@ -1,5 +1,23 @@
 # CONTEXT_SUMMARY — 语义索引
 
+TEMU 管理员试用已支持规格筛选、配图去重和标签合并，见 [033 专项](../changes/033-temu-option-gallery/result.md)。
+
+得物、闲鱼已退役，Walmart 主图兜底及 TEMU 可核实主图复测见 [032 专项](../changes/032-walmart-temu-gallery/result.md)。
+
+EveryInfra 电商目录的套图接入与管理员开放清单见 [031 专项](../changes/031-everyinfra-catalog/result.md)。
+
+爆款复刻管理员内测已接入 EveryInfra。Amazon 网页优先，新增站点逐站验证。当前配置、结果及未完成项见 [030 专项](../changes/030-everyinfra-imports/result.md)。
+
+万邦接入首页、托管与后台诊断的本机进展见 [029 专项](../changes/029-onebound-imports/result.md)。
+
+淘宝、天猫及 1688 中国站的本机解析和匿名访问结果见 [028 专项](../changes/028-china-public-gallery/result.md)。
+
+TEMU专项修复（027）：正常浏览器传输、匿名会话、已审核自动检查和原生TLS逐跳校验已实现；真实渲染确认图片点选验证，未取得合格美国图库，五国保持关闭。详见 [修复进展](../changes/027-temu-public-access/result.md)。
+
+九站商品解析（026）：统一站点注册、通用商品编号及后台联动已实现候选路径；新增九站全部关闭。真实开发样本为登录／验证受限，尚无成功图库及独立Linux跨日验收；交接及未完成项见 [`changes/026-marketplace-parsers/result.md`](../changes/026-marketplace-parsers/result.md)。当前服务器缺Playwright，未发布。
+
+商品链接解析接入经验：[`docs/商品链接解析接入手册.md`](商品链接解析接入手册.md) 汇总亚马逊020～025阶段的问题归因、主副图库规则、确认／验证码／登录处理、多国适配、独立测试与验收、后台监控和服务器差异，并提供后续平台接入交接单。当前服务器只读核查见 `changes/025-amazon-country-rollout/server-check.md`，不得将本机成绩当服务器验收。
+
 微信 Native 支付与上线配置（019）：后端 `services/wechat_pay.py`、`api/payments.py`；前端 `features/auth/PaymentModal.vue`；部署与验收入口 `docs/WECHAT_DEPLOYMENT.md`、`.env.example`、`scripts/deploy.sh`、`scripts/backup.sh`。真实云端上线与收款须完成商户/SSH 配置及联调。
 
 > 本文件是 Listingo 项目的**文档单一入口（语义索引）**，由 `.coderules` §1 规定为权威文档索引。
@@ -120,6 +138,11 @@
 
 | 日期 | 变更 | 来源 |
 |---|---|---|
+| 2026-12-01 | `changes/025-amazon-country-rollout`：完整开发美英德日巴解析并本地默认开放；国家域名／语言确认／映射／缓存／会话／冷却／后台隔离，原生浏览器固定IP与域名TLS，Windows默认Edge兼容。120新ASIN＋31美国回归三轮453次：407完整、1部分、45拒绝、2903张；各站原始率、受控拒绝与正式图库质量分列，不虚构Linux跨日验收。后端154、前端123及构建、五国真实API通过；AGENTS.md固定后续开发顺序，详见result.md、operations.md和audit.json。仅本地，未Git／生产操作 | changes |
+| 2026-12-01 | `changes/024-amazon-holdout-country-check`巴西补充：独立冻结5链接，首条返回葡语Continuar comprando普通确认，无已识别验证码／密码输入；实际请求1条，后4条按未支持确认策略未请求。巴西仍未开放，原国家清单与解析实现不变；详见result.md及brazil-audit.json。仅本地、未提交／发布 | changes |
+| 2026-12-01 | `changes/024-amazon-holdout-country-check`：纠正旧35链接属于开发／回归集；冻结30个零重合新ASIN，关闭缓存且不改解析实现，27完整／3个404、227张、P95 38.22秒。英德日加各5条静态探测：英5有图、德4有图／1个404、日5连接超时、加5普通确认；不混算完整国家站支持、不启用国家站。新增只读国家探测脚本、135项回归通过，详见result.md及audit.json。仅本地、未提交／发布 | changes |
+| 2026-12-01 | `changes/023-amazon-public-access`：亚马逊公开访问链路区分单次普通继续、验证码和登录，匿名浏览器安全传输、逐跳校验、会话隔离、成功缓存与访问冷却；修复根节点a-video误过滤、无关资源等待、路由关闭异常与下载顺序／预算问题。运维单列缓存、处理／排队／总耗时。完整规则见rules.md；35链接三轮105次：92完整、1部分、12次404，798张，P95 36.64秒，独立重试恢复；详见result.md。后端132项、前端122项及构建通过。仅本地，未提交／发布 | changes |
+| 2026-12-01 | `changes/022-amazon-asin-normalization`：404/410改为链接暂不可用；美国站规范链接、表单编号与当前图库一致时兼容ASIN映射，接口返回resolved_url/warnings；首页/托管恢复映射及低分辨率提示，后台展示请求/当前编号。后端111项、前端122项及构建通过；保存页面+真实CDN下载保留两张，350×235按用户确认标低清；新鲜页面复测遇验证停止。仅本地，未提交/发布 | changes |
 | 2026-08-31 | `archive/016-task-completion-multi-channel-notify`：任务终态通知扩展为站内信 / 短信 / 飞书三渠道同源。`notifications.py` 新增 `build_task_result_title`（文案单一事实源）与 `notify_task_completion_external`（飞书 POST + 阿里云通知短信，失败仅记日志、不重试、不进 reconcile）；`sms.py` 新增 `send_sms_notification`（复用 `notify_template_code`，不占验证码日限额）；`User.feishu_webhook` + `SmsConfig.notify_template_code` 两列（迁移 `d1e2f3a4b5c6`），个人中心新增飞书 Webhook 输入 | archive |
 | 2026-08-31 | `archive/013-batch-generation-queue`：批量套图 / A+ item 以 `batch_item:{item_id}` 并入统一生图 Redis FIFO，与普通生图共用唯一顺序 worker（新增 `UnifiedGenerationQueueScheduler`，移除生产 `BatchScheduler`，执行抽取为 `BatchItemExecutor`）；创建 / retry 只入队即返回，取消仅 queued 可成功、running 返回 409，部分入队失败 fail-closed 503；父任务终态一条幂等站内信 | archive |
 | 2026-08-31 | `archive/012-unified-phone-login-registration`：短信登录与首次注册合并——未注册手机号 `purpose=login` 验证通过即自动创建 active/free 用户、通知、会话与登录事件，并发首次登录复用胜出用户；保留 `mode=register` / `/auth/register` 兼容；前端移除显式注册模式与注册两步表单 | archive |

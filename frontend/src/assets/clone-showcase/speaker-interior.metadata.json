@@ -1,0 +1,7 @@
+{
+  "tool": "official built-in image_gen",
+  "model_version": "not exposed by tool",
+  "source_image": "source-original.png",
+  "generated_original": "C:\\Users\\54901\\.codex\\generated_images\\01a230eb-5288-7842-833a-07af206b2317\\exec-164757da-8ff6-42fe-995d-a2e790b79be9.png",
+  "prompt": "Exact original speaker full and uncropped on oak console table at right-center, green houseplant in cream pot at left, warm beige plaster wall and soft diagonal afternoon sunlight, horizontal 16:9, no text or logos."
+}

@@ -1,0 +1,9 @@
+{
+  "manifest_us_sha256": "35c3ef8270b7d647fce67a13bef1f2a10ab6a07017a85b9615217e811fbf09a1",
+  "manifest_countries_sha256": "b2414818e9a9423b9472ac25861e592f1a8dd731572a64b8d157a4cdf61c33ef",
+  "implementation_sha256": "d784e9516964d9d91140c42345d4e84c3820831c303cd30cf768f9a881e0ead5",
+  "us_cases": 30,
+  "country_cases": 20,
+  "us_asin_overlap_with_previous_reports": 0,
+  "note": "Manifest frozen before first request; this audit records frozen content. No runtime parser changes during holdout. Country probes are exploratory and not full route acceptance."
+}

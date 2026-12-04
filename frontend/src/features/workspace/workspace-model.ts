@@ -1,4 +1,4 @@
-export type PhaseKey = 'suite' | 'aplus' | 'agent' | 'video'
+export type PhaseKey = 'suite' | 'aplus' | 'agent' | 'video' | 'clone'
 export type SuiteMode = 'smart' | 'custom'
 export type ModelPreference = 'speed' | 'quality'
 
@@ -90,7 +90,7 @@ export function latestActiveWorkspaceJob<T extends { status: string; created_at:
 export const phaseDefinitions = [
   { key: 'suite' as const, label: '商品套图', short: '套图' },
   { key: 'aplus' as const, label: 'A+详情', short: 'A+' },
-  { key: 'video' as const, label: '视频', short: '视频' },
+  { key: 'clone' as const, label: '爆款复刻', short: '爆款复刻' },
   { key: 'agent' as const, label: 'Agent与画布', short: 'Agent' },
 ]
 

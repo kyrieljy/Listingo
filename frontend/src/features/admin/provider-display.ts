@@ -108,6 +108,22 @@ export const providerRouteDefinitions: ProviderRouteDefinition[] = [
     capability: 'image',
   },
   {
+    key: 'clone',
+    categoryKey: 'clone',
+    categoryTitle: '爆款复刻',
+    title: '速度 · 编辑',
+    description: 'MoLink Image 2.6 Flare 编辑。参考图分析使用下方共享 LLM 链路，需启用支持图片输入的模型。',
+    capability: 'image',
+  },
+  {
+    key: 'clone_quality',
+    categoryKey: 'clone',
+    categoryTitle: '爆款复刻',
+    title: '质量 · 编辑',
+    description: 'MoLink Image 2.6 Sunburst 编辑。参考图分析使用下方共享 LLM 链路，需启用支持图片输入的模型。',
+    capability: 'image',
+  },
+  {
     key: 'image_edit',
     categoryKey: 'image_edit',
     categoryTitle: '改图',
@@ -200,7 +216,8 @@ export function providerMatchesRoute(provider: ProviderDisplayRecord, route: Pro
   if (route.capability === 'video') return provider.code === 'hellobabygo-seedance-2-0-video'
   if (route.capability !== 'image') return true
   const model = route.key === 'suite_layout' || route.key.endsWith('_quality') ? 'sunburst' : 'flare'
-  const expected = route.key.startsWith('image_edit') || route.key.startsWith('aplus_mobile') ? 'edit' : 'generate'
+  const isEditRoute = ['clone', 'image_edit', 'aplus_mobile'].some(key => route.key === key || route.key === `${key}_quality`)
+  const expected = isEditRoute ? 'edit' : 'generate'
   return operation === expected && provider.code === `molink-image-26-${model}-${expected}`
 }
 
@@ -279,7 +296,7 @@ export function groupProviderCategoriesByBusinessRoute(
   selectedProviderGroups: Record<string, string> = {},
 ): ProviderBusinessCategory[] {
   const groups = groupProvidersByBusinessRoute(providers, selectedProviderGroups)
-  const categoryOrder = ['suite', 'aplus', 'image_edit', 'video', 'llm']
+  const categoryOrder = ['suite', 'aplus', 'clone', 'image_edit', 'video', 'llm']
   return categoryOrder
     .map((categoryKey) => {
       const categoryGroups = groups.filter((group) => group.categoryKey === categoryKey)

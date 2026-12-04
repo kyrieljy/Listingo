@@ -1,0 +1,18 @@
+[
+  {
+    "id": "amazon-zenbo-64oz",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09VFHTBT7",
+    "source": "2026-12-01公开商品页当前colorImages.initial，待完整视觉复核",
+    "category": "kitchen",
+    "human_reviewed": false,
+    "expected_identities": [
+      "/images/I/51aqEDOvqLL.jpg",
+      "/images/I/61CD2RpQzBL.jpg",
+      "/images/I/61jXu138DrL.jpg",
+      "/images/I/71Qg+iQI7YL.jpg",
+      "/images/I/61MHXdxVqfL.jpg",
+      "/images/I/71qbdjRy0GL.jpg"
+    ]
+  }
+]

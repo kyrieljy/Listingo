@@ -1,0 +1,12 @@
+{
+  "tool": "official built-in image_gen__imagegen",
+  "model_version": "not exposed by tool",
+  "reference": "headphones-original.png",
+  "original_path": "C:\\Users\\54901\\.codex\\generated_images\\01a231d4-f89c-7292-9dee-c7d1386d68eb\\exec-0e010c5b-87ad-46af-9b59-cc72a27f46bf.png",
+  "output": "headphones-detail.webp",
+  "size": [
+    900,
+    1200
+  ],
+  "prompt": "Macro close-up of same cream leather ear cushion and champagne-gold hinge, no full headphones/headband and no pedestal. Large detailed leather cushion curvature fills left side from top to bottom to remain distinct when partially covered in stacked UI. Warm beige sunlit studio, crisp leather texture, no text or logo."
+}

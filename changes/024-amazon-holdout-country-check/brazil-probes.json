@@ -1,0 +1,47 @@
+[
+  {
+    "id": "br-B00008XXY3",
+    "platform": "amazon",
+    "country": "br",
+    "asin": "B00008XXY3",
+    "category": "tableware",
+    "url": "https://www.amazon.com.br/dp/B00008XXY3",
+    "source": "Frozen Brazil public-search sample before first probe; no replacement based on outcomes"
+  },
+  {
+    "id": "br-B076KMPV47",
+    "platform": "amazon",
+    "country": "br",
+    "asin": "B076KMPV47",
+    "category": "home-appliances",
+    "url": "https://www.amazon.com.br/dp/B076KMPV47",
+    "source": "Frozen Brazil public-search sample before first probe; no replacement based on outcomes"
+  },
+  {
+    "id": "br-B076MKVDZZ",
+    "platform": "amazon",
+    "country": "br",
+    "asin": "B076MKVDZZ",
+    "category": "tools",
+    "url": "https://www.amazon.com.br/dp/B076MKVDZZ",
+    "source": "Frozen Brazil public-search sample before first probe; no replacement based on outcomes"
+  },
+  {
+    "id": "br-B0D98VK8PP",
+    "platform": "amazon",
+    "country": "br",
+    "asin": "B0D98VK8PP",
+    "category": "kitchen-appliances",
+    "url": "https://www.amazon.com.br/dp/B0D98VK8PP",
+    "source": "Frozen Brazil public-search sample before first probe; no replacement based on outcomes"
+  },
+  {
+    "id": "br-B0FR5NSCF7",
+    "platform": "amazon",
+    "country": "br",
+    "asin": "B0FR5NSCF7",
+    "category": "electronics",
+    "url": "https://www.amazon.com.br/dp/B0FR5NSCF7",
+    "source": "Frozen Brazil public-search sample before first probe; no replacement based on outcomes"
+  }
+]

@@ -29,6 +29,8 @@ secrets/
 *.key
 **/.secret_key
 backups/
+.codepilot-uploads/
+outputs/
 data/.release
 data/.schema-version
 

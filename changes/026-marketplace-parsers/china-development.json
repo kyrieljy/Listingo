@@ -1,0 +1,30 @@
+[
+  {
+    "id": "taobao-candidate",
+    "platform": "taobao",
+    "url": "https://item.taobao.com/item.htm?id=989353253481",
+    "source": "https://www.de18.com/edu/article/1293.html",
+    "note": "\u516c\u5f00\u6587\u7ae0\u4e2d\u7684\u5019\u9009\u5546\u54c1\u94fe\u63a5\uff0c\u5546\u54c1\u5f53\u524d\u5b58\u6d3b\u6027\u53ca\u5b8c\u6574\u56fe\u5e93\u672a\u4eba\u5de5\u786e\u8ba4\u3002"
+  },
+  {
+    "id": "1688-candidate",
+    "platform": "1688",
+    "url": "https://detail.1688.com/offer/915539170209.html",
+    "source": "https://www.youtube.com/watch?v=Xy_lGAqXPH8",
+    "note": "\u516c\u5f00\u5546\u5bb6\u89c6\u9891\u5c55\u793a\u7684 offerId \u8f6c\u4e3a\u6807\u51c6\u8be6\u60c5\u9875\uff0c\u5546\u54c1\u5f53\u524d\u5b58\u6d3b\u6027\u53ca\u5b8c\u6574\u56fe\u5e93\u672a\u4eba\u5de5\u786e\u8ba4\u3002"
+  },
+  {
+    "id": "tmall-development",
+    "platform": "tmall",
+    "url": "https://detail.tmall.com/item.htm?id=881280651752",
+    "source": "https://www.mcpworld.com/zh/detail/74f68689df920891b3a4e5bb361a797d",
+    "note": "Public candidate, not human verified."
+  },
+  {
+    "id": "pinduoduo-development",
+    "platform": "pinduoduo",
+    "url": "https://mobile.yangkeduo.com/goods.html?goods_id=340397494388",
+    "source": "https://tiptop.cn/ddtool_help.html",
+    "note": "Public historical candidate, not human verified."
+  }
+]

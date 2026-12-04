@@ -1,0 +1,9 @@
+{
+  "tool": "official built-in image_gen__imagegen",
+  "model": "tool-managed; version not exposed",
+  "output": "backdrop.webp",
+  "width": 1536,
+  "height": 1024,
+  "prompt": "Standalone minimal abstract background for ecommerce welcome panel, 3:2. Almost white open center and upper area, subtle pale lavender edge glows; lower quarter contains one broad gently undulating translucent lavender wave. Low contrast, clean, smooth, no grain. No text, logos, icons, products, cards or UI.",
+  "original_path": "C:/Users/54901/.codex/generated_images/01a230eb-9ff5-7bd3-bea5-7e1a737edd3b/exec-3cb0c65d-296c-4178-b6ff-c13b5ee0490f.png"
+}

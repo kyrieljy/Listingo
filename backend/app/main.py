@@ -29,6 +29,8 @@ from backend.app.seed import seed_database
 from backend.app.security import ApiKeyCipher
 from backend.app.api.auth import router as auth_router
 from backend.app.api.public import router as public_router
+from backend.app.api.clone import router as clone_router
+from backend.app.api.parser_admin import router as parser_admin_router
 from backend.app.api.admin import router as admin_router
 from backend.app.api.payments import router as payments_router
 from backend.app.api.wechat_login import WechatCallbackLogMiddleware, router as wechat_login_router, validate_wechat_login
@@ -126,6 +128,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> None:
+        run_workers = resolved.background_workers_enabled and not resolved.testing
+        import_stop = asyncio.Event()
+        import_workers = []
+        import_recovery = None
+        worker_owner = None
+        application.state.background_tasks = ()
         try:
             if resolved.storage_backend == "redis":
                 await _wait_for_storage(rate_limiter.storage, resolved.redis_startup_timeout_seconds)
@@ -135,19 +143,26 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if not resolved.testing:
                 rate_limiter.start()
             ensure_database_ready(engine)
-            with session_factory() as session:
-                seed_database(session, admin_phone=resolved.bootstrap_admin_phone, production=resolved.production)
-                repair_monitoring_fixture_history(session)
-                recover_interrupted_workspace_jobs(session)
-            try:
+            if run_workers and resolved.production:
+                worker_owner = engine.connect()
+                acquired = worker_owner.scalar(text("SELECT pg_try_advisory_lock(704903081201)"))
+                worker_owner.commit()
+                if not acquired:
+                    raise RuntimeError("Listingo background workers already have an active owner")
+            if resolved.background_workers_enabled:
                 with session_factory() as session:
-                    ensure_sensitive_word_snapshot(session, runtime_state)
-            except Exception:
-                logger.warning("敏感词快照启动同步失败；检测将按 PostgreSQL fallback 执行", exc_info=True)
-            invalidate_provider_cache(runtime_state)
-            invalidate_prompt_cache(runtime_state)
-            invalidate_workflow_cache(runtime_state)
-            invalidate_subscription_cache(runtime_state)
+                    seed_database(session, admin_phone=resolved.bootstrap_admin_phone, production=resolved.production)
+                    repair_monitoring_fixture_history(session)
+                    recover_interrupted_workspace_jobs(session)
+                try:
+                    with session_factory() as session:
+                        ensure_sensitive_word_snapshot(session, runtime_state)
+                except Exception:
+                    logger.warning("敏感词快照启动同步失败；检测将按 PostgreSQL fallback 执行", exc_info=True)
+                invalidate_provider_cache(runtime_state)
+                invalidate_prompt_cache(runtime_state)
+                invalidate_workflow_cache(runtime_state)
+                invalidate_subscription_cache(runtime_state)
             generation_queue_scheduler = UnifiedGenerationQueueScheduler(
                 session_factory,
                 resolved,
@@ -155,23 +170,52 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 runtime_state=runtime_state,
             )
             application.state.generation_queue_scheduler = generation_queue_scheduler
-            if not resolved.testing:
+            if run_workers:
                 await generation_queue_scheduler.start()
+                from backend.app.services.clone_jobs import consume_import_queue, reconcile_import_queue
+                import_recovery = asyncio.create_task(reconcile_import_queue(session_factory, runtime_state))
+                import_workers = [
+                    asyncio.create_task(consume_import_queue(session_factory, resolved, runtime_state, import_stop))
+                    for _ in range(3)
+                ]
             schedule_ocr_prewarm(resolved, application.state.ocr_prewarm)
             payment_stop = asyncio.Event()
             payment_task = None
             if resolved.wechat_pay_enabled:
                 application.state.wechat_pay = WechatPayClient(resolved)
-                if not resolved.testing:
+                if run_workers:
                     payment_task = asyncio.create_task(reconcile_loop(session_factory, application.state.wechat_pay, payment_stop))
+            application.state.background_tasks = (
+                *import_workers,
+                *((import_recovery,) if import_recovery else ()),
+                *((payment_task,) if payment_task else ()),
+            )
             yield
         finally:
+            import_stop.set()
+            if import_recovery:
+                import_recovery.cancel()
+                await asyncio.gather(import_recovery, return_exceptions=True)
             if "payment_stop" in locals():
                 payment_stop.set()
+            drain = list(import_workers)
             if "payment_task" in locals() and payment_task:
-                await payment_task
-            if not resolved.testing and "generation_queue_scheduler" in locals():
-                await generation_queue_scheduler.stop()
+                drain.append(payment_task)
+            scheduler_stop = (
+                asyncio.create_task(generation_queue_scheduler.stop())
+                if run_workers and "generation_queue_scheduler" in locals() else None
+            )
+            if drain:
+                _, pending = await asyncio.wait(drain, timeout=resolved.generation_queue_stop_timeout_seconds)
+                for task in pending:
+                    task.cancel()
+                await asyncio.gather(*drain, return_exceptions=True)
+            if scheduler_stop:
+                await scheduler_stop
+            if worker_owner is not None:
+                # Invalidate the physical session so its advisory lock cannot stay in the pool.
+                worker_owner.invalidate()
+                worker_owner.close()
             reset_default_runtime(runtime_state)
             try:
                 rate_limiter.close()
@@ -209,6 +253,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         application.mount(f"/files/{folder}", StaticFiles(directory=resolved.data_dir / folder), name=f"files-{folder}")
     application.include_router(auth_router)
     application.include_router(public_router)
+    application.include_router(clone_router)
+    application.include_router(parser_admin_router)
     application.include_router(admin_router)
     application.include_router(payments_router)
     application.include_router(wechat_login_router)

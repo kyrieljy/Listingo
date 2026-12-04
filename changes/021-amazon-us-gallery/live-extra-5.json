@@ -1,0 +1,42 @@
+[
+  {
+    "id": "B000F4AVPA",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B000F4AVPA",
+    "category": "pet",
+    "source": "2026-12-01 additional fixed live cohort, original 30 failures retained",
+    "human_reviewed": false
+  },
+  {
+    "id": "B00CI50NLG",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00CI50NLG",
+    "category": "pet",
+    "source": "2026-12-01 additional fixed live cohort, original 30 failures retained",
+    "human_reviewed": false
+  },
+  {
+    "id": "B01LP0UX9G",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B01LP0UX9G",
+    "category": "fitness",
+    "source": "2026-12-01 additional fixed live cohort, original 30 failures retained",
+    "human_reviewed": false
+  },
+  {
+    "id": "B092XTMNCC",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B092XTMNCC",
+    "category": "fitness",
+    "source": "2026-12-01 additional fixed live cohort, original 30 failures retained",
+    "human_reviewed": false
+  },
+  {
+    "id": "B07VYJTPL9",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B07VYJTPL9",
+    "category": "office",
+    "source": "2026-12-01 additional fixed live cohort, original 30 failures retained",
+    "human_reviewed": false
+  }
+]

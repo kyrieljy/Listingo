@@ -2,6 +2,15 @@
 .agents
 .codex
 .trae
+.codepilot-uploads
+outputs
+backups
+backend/tests
+backend/unit_tests
+frontend
+archive
+changes
+docs
 .venv
 .env*
 secrets

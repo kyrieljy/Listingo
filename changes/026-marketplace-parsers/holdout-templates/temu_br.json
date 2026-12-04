@@ -1,0 +1,8 @@
+{
+  "site": "temu_br",
+  "independent": false,
+  "audit_zero_overlap": false,
+  "frozen_at": null,
+  "implementation_sha256": null,
+  "cases": []
+}

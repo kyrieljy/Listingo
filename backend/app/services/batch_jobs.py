@@ -180,7 +180,18 @@ def create_batch_job_record(
     for index, item in enumerate(payload.items, start=1):
         if len(item.asset_ids) > settings.max_batch_item_assets:
             raise TaskCreationError(422, f"Each batch product can contain at most {settings.max_batch_item_assets} images")
-        if payload.business_type == "suite":
+        if payload.business_type == "clone":
+            from backend.app.services.clone_contract import CloneCreate
+            from backend.app.services.clone_creation import create_clone_job_record
+            params = {**payload.global_params, **item.overrides, **(item.clone_params or {}), "selling_points": item.selling_points}
+            try:
+                child_payload = CloneCreate(**params)
+            except ValueError as exc:
+                raise TaskCreationError(422, str(exc)) from exc
+            child_job = create_clone_job_record(session, child_payload, user_id=user_id)
+            batch_item = BatchItem(batch_job_id=batch.id, index=index, name=item.name or f"商品任务{index}", status="queued",
+                params_json=json.dumps(child_payload.model_dump(), ensure_ascii=False), asset_ids_json=json.dumps(child_payload.product_asset_ids), generation_job_id=child_job.id)
+        elif payload.business_type == "suite":
             params = _suite_params(payload.global_params, item)
             child_payload = GenerationJobCreate(**params)
             child_job = create_generation_job_record(
@@ -229,6 +240,9 @@ def estimate_batch_image_count(payload: BatchJobCreate) -> int:
     """
     count = 0
     for item in payload.items:
+        if payload.business_type == "clone":
+            count += len((item.clone_params or {}).get("reference_asset_ids", []))
+            continue
         if payload.business_type == "suite":
             params = _suite_params(payload.global_params, item)
             count += int(params.get("count", 7))
@@ -757,7 +771,7 @@ def _collect_batch_export_entries(
         if not batch or batch.business_type != business_type:
             continue
         folder = _batch_item_folder(batch, batch_item)
-        if business_type == "suite":
+        if business_type in {"suite", "clone"}:
             job = _load_generation_job(session, batch_item.generation_job_id)
             if not job:
                 continue

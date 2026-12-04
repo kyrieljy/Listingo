@@ -1,0 +1,12 @@
+{
+  "tool": "official built-in image_gen__imagegen",
+  "model": "tool-managed; specific version not exposed",
+  "source_image": "headphones-original.png",
+  "generated_original": "C:\\Users\\54901\\.codex\\generated_images\\01a231d5-1be1-7003-b35f-ca14face4a67\\exec-1ae43931-8e52-4deb-8ff9-43c48ab4b9b4.png",
+  "output": "headphones-lifestyle.webp",
+  "dimensions": [
+    900,
+    1200
+  ],
+  "prompt": "Same ivory/cream over-ear headphone identity, lying flat horizontally on warm oak desk viewed diagonally overhead. Light silver laptop corner upper left and fresh green houseplant along right edge, warm beige sunlight. Rightmost 30 percent visibly contains green leaves, wood grain and different flat headphone pose. Complete product, no text, logos, UI or stone pedestal."
+}

@@ -1,0 +1,7 @@
+{
+  "tool": "official built-in image_gen",
+  "model_version": "not exposed by tool",
+  "source_image": "source-original.png",
+  "generated_original": "C:\\Users\\54901\\.codex\\generated_images\\01a230eb-5288-7842-833a-07af206b2317\\exec-a203a18f-f2cf-4174-aa0e-7b0c49bcdf5b.png",
+  "prompt": "Exact original speaker centered on cream travertine round pedestal, vertical 3:4, speaker occupying 64% width with breathing room, warm beige studio, soft diagonal window sunlight and shadows, no text or logos."
+}

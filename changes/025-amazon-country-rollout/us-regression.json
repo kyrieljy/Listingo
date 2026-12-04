@@ -1,0 +1,280 @@
+[
+  {
+    "id": "B06X9NQ8GX",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B06X9NQ8GX",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09B1CL7HY",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09B1CL7HY",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09B1BQ4RL",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09B1BQ4RL",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0007VO0CQ",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0007VO0CQ",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B003L0OOQM",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B003L0OOQM",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00004S7V8",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00004S7V8",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09B1CZYWR",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09B1CZYWR",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0000CDVD2",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0000CDVD2",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B085B253MD",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B085B253MD",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0CTGNXGSM",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0CTGNXGSM",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09YY8RZJ9",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09YY8RZJ9",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0B9T68W3B",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0B9T68W3B",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0BPK4RBNZ",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0BPK4RBNZ",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0BY1GBHMQ",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0BY1GBHMQ",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B01H1R0K68",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B01H1R0K68",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0BMLDL5GM",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0BMLDL5GM",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0B48NL6L8",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0B48NL6L8",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0BBR2RL6X",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0BBR2RL6X",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B01GE77QT0",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B01GE77QT0",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00006JNN6",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00006JNN6",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00006JNNE",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00006JNNE",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00006JNNG",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00006JNNG",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00005C550",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00005C550",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00U7XXKGQ",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00U7XXKGQ",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B004D2DR0Q",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B004D2DR0Q",
+    "category": "beauty",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B004D2C4Q4",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B004D2C4Q4",
+    "category": "beauty",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09NQJFR3D",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09NQJFR3D",
+    "category": "beauty",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B01GQ5GQEG",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B01GQ5GQEG",
+    "category": "food",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00Z9YV15A",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00Z9YV15A",
+    "category": "food",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0002AR018",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0002AR018",
+    "category": "pet",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00PIZ8FOA",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00PIZ8FOA",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  }
+]

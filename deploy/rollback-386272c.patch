@@ -1,0 +1,15 @@
+diff --git a/backend/app/main.py b/backend/app/main.py
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -95,5 +95,10 @@
+     heads = script.get_heads()
+     if len(heads) != 1:
+         raise RuntimeError(f"Alembic has multiple heads: {', '.join(heads)}")
+-    if version != heads[0]:
++    compatible_versions = {heads[0]}
++    if heads[0] == "4d5e6f708192":
++        # The clone release adds tables and an asset column with a server default.
++        # Keep the original API available if the image must be rolled back.
++        compatible_versions.add("87a5b6ce410d")
++    if version not in compatible_versions:
+         raise RuntimeError(f"Database schema is {version!r}; run Alembic upgrade head to reach {heads[0]!r}")

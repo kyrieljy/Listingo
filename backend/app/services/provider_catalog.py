@@ -44,6 +44,8 @@ def image_edit_route(preference: str | None = None) -> str:
 
 
 DEFAULT_ROUTE_CHAINS: dict[str, list[str]] = {
+    "clone": [MOLINK_IMAGE_CODES["speed", "edit"]],
+    "clone_quality": [MOLINK_IMAGE_CODES["quality", "edit"]],
     "suite_fidelity": [MOLINK_IMAGE_CODES["speed", "generate"]],
     "suite_layout": [MOLINK_IMAGE_CODES["quality", "generate"]],
     "aplus_detail": [MOLINK_IMAGE_CODES["speed", "generate"]],

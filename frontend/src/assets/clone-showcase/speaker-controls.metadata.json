@@ -1,0 +1,10 @@
+{
+  "tool": "official built-in image_gen__imagegen",
+  "model": "tool-managed; version not exposed",
+  "reference": "source-original.png",
+  "prompt": "Top control close-up of same speaker: exactly three gold cylindrical knobs on black bases, black inset panel and leather, diagonal warm daylight, beige studio, no branding or text.",
+  "original_path": "C:\\Users\\54901\\.codex\\generated_images\\01a230eb-9ff5-7bd3-bea5-7e1a737edd3b\\exec-763f4034-f491-4f69-863d-807cafee5574.png",
+  "output": "speaker-controls.webp",
+  "width": 1200,
+  "height": 675
+}

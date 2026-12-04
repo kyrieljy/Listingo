@@ -38,7 +38,7 @@ function runDemo() {
       </div>
     </div>
     <div v-if="completed" class="demo-result">
-      <img :src="phase === 'aplus' ? '/demo/tumbler-lifestyle.png' : phase === 'video' ? '/demo/tumbler-commute.png' : '/demo/tumbler-feature.png'" alt="演示结果" />
+      <img :src="phase === 'aplus' ? '/demo/tumbler-lifestyle.webp' : phase === 'video' ? '/demo/tumbler-commute.webp' : '/demo/tumbler-feature.webp'" alt="演示结果" />
       <div><span class="demo-tag">演示结果</span><h3>{{ phase === 'aplus' ? '品牌故事 + 核心卖点长图' : phase === 'video' ? '15 秒竖版通勤短视频分镜' : '可编辑商品视觉画布' }}</h3><p>所有节点、弹窗、状态与编辑入口均为本地交互模拟。</p><button class="secondary-action">进入编辑器</button></div>
     </div>
   </section>

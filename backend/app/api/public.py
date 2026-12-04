@@ -117,6 +117,7 @@ from backend.app.services.batch_jobs import (
     mark_validation_fixture_partial_failed,
     retry_failed_batch_job,
     serialize_batch_job,
+    sync_batch_item_from_children,
     write_batch_selection_export,
     write_batch_zip,
 )
@@ -261,6 +262,12 @@ def asset_query_for_user(asset_ids: list[str], current_user: User) -> Select[tup
 
 def ensure_job_owner(current_user: User, job: GenerationJob | VideoJob | AplusJob | BatchJob) -> None:
     ensure_owner_access(current_user, job.user_id)
+    if current_user.role == "admin":
+        return
+    if isinstance(job, BatchJob) and job.business_type == "clone":
+        raise HTTPException(status_code=403, detail="爆款复刻仅供管理员内测")
+    if isinstance(job, GenerationJob) and json.loads(job.params_json).get("business_type") == "clone":
+        raise HTTPException(status_code=403, detail="爆款复刻仅供管理员内测")
 
 
 def visible_history_job_filters(
@@ -562,6 +569,7 @@ async def create_asset(
 ) -> dict[str, Any]:
     asset = await store_upload(file, request.app.state.settings)
     asset.user_id = current_user.id
+    asset.is_user_upload = True
     session.add(asset)
     session.commit()
     session.refresh(asset)
@@ -576,6 +584,8 @@ async def create_batch_job(
     current_user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
 ) -> dict[str, Any]:
+    if payload.business_type == "clone" and current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="即将上线")
     settings = request.app.state.settings
     if not plan_entitlement(session, current_user, "batch_generation"):
         raise HTTPException(status_code=403, detail="当前套餐不支持批量生成")
@@ -584,6 +594,11 @@ async def create_batch_job(
         scan_asset_ids: list[str] = []
         for item in payload.items:
             scan_asset_ids.extend(item.asset_ids)
+            if payload.business_type == "clone":
+                clone_params = item.clone_params or {}
+                scan_asset_ids.extend(clone_params.get("reference_asset_ids", []))
+                scan_asset_ids.extend(clone_params.get("product_asset_ids", []))
+                scan_texts.extend([item.selling_points, str(item.overrides.get("extra_requirements", payload.global_params.get("extra_requirements", "")))])
             if payload.business_type == "suite":
                 scan_texts.append(item.selling_points or str(payload.global_params.get("selling_points") or ""))
             else:
@@ -636,7 +651,7 @@ def list_batch_jobs(current_user: User = Depends(get_current_user), session: Ses
         .order_by(BatchJob.created_at.desc())
     )
     if current_user.role != "admin":
-        query = query.where(BatchJob.user_id == current_user.id)
+        query = query.where(BatchJob.user_id == current_user.id, BatchJob.business_type != "clone")
     jobs = session.scalars(query).all()
     return visible_job_payload([serialize_batch_job(session, job, include_children=False) for job in jobs], current_user)
 
@@ -691,7 +706,7 @@ async def create_batch_validation_fixtures_endpoint(
 @router.get("/batch-jobs/selection-download")
 def download_batch_selection_results(
     request: Request,
-    business_type: str = Query(pattern="^(suite|aplus)$"),
+    business_type: str = Query(pattern="^(suite|aplus|clone)$"),
     batch_item_ids: str = Query(min_length=1),
     item_ids: str = Query(min_length=1),
     format: str = Query(default="zip", pattern="^(zip|long_image)$"),
@@ -699,6 +714,8 @@ def download_batch_selection_results(
     current_user: User = Depends(get_current_user),
     session: Session = Depends(get_session),
 ) -> FileResponse:
+    if business_type == "clone" and current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="爆款复刻仅供管理员内测")
     enforce_watermark_access(current_user, include_watermark)
     selected_batch_item_ids = [item_id for item_id in batch_item_ids.split(",") if item_id]
     selected_child_item_ids = {item_id for item_id in item_ids.split(",") if item_id}
@@ -1974,7 +1991,7 @@ def list_generation_jobs(current_user: User = Depends(get_current_user), session
     if current_user.role != "admin":
         query = query.where(GenerationJob.user_id == current_user.id)
     jobs = session.scalars(query).all()
-    return visible_job_payload([serialize_job(job) for job in jobs], current_user)
+    return visible_job_payload([serialize_job(job) for job in jobs if json.loads(job.params_json).get("business_type") != "clone"], current_user)
 
 
 @router.get("/generation-jobs/{job_id}", response_model=GenerationJobOut)
@@ -2065,6 +2082,25 @@ async def retry_single_generation_item(
     job = load_job(session, item.job_id)
     ensure_job_owner(current_user, job)
     if item.status == "failed":
+        is_clone = json.loads(job.params_json).get("business_type") == "clone"
+        if is_clone:
+            from backend.app.services.clone_jobs import run_clone_job
+
+            job_id = job.id
+            session.commit()
+            accepted = await run_clone_job(job_id, request.app.state.session_factory, request.app.state.settings,
+                                           request.app.state.cipher, retry_item_id=item_id)
+            if accepted is False:
+                raise HTTPException(status_code=409, detail="请等待当前复刻任务完成后重试")
+            session.expire_all()
+            batch_item = session.scalar(select(BatchItem).where(BatchItem.generation_job_id == job_id))
+            if batch_item:
+                sync_batch_item_from_children(session, batch_item)
+                aggregate_batch_job(session, batch_item.batch_job)
+                batch_id = batch_item.batch_job_id
+                session.commit()
+                invalidate_batch_status(batch_id, getattr(request.app.state, "runtime_state", None))
+            return visible_job_payload(serialize_job(load_job(session, job_id)), current_user)
         if current_user.role != "admin":
             reserve_beans(
                 session,
@@ -2187,10 +2223,15 @@ async def create_generation_text_version(
             version = create_dryrun_generation_text_version(session, item, payload.lines, request.app.state.settings)
         else:
             params = json.loads(job.params_json)
+            aspect_ratio = str(params.get("aspect_ratio") or "1:1")
+            if params.get("business_type") == "clone" and aspect_ratio == "reference":
+                from backend.app.services.clone_jobs import clone_item_aspect_ratio, clone_item_inputs
+                reference, _ = clone_item_inputs(session, params, item.index)
+                aspect_ratio = clone_item_aspect_ratio(params, reference)
             version = await create_live_generation_text_version(
                 session,
                 item,
-                str(params.get("aspect_ratio") or "1:1"),
+                aspect_ratio,
                 payload.lines,
                 request.app.state.settings,
                 request.app.state.cipher,

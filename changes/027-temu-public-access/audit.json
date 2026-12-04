@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-01T13:39:14.030481+00:00",
+  "kind": "development-snapshot-not-acceptance-freeze",
+  "files": {
+    "temu_access.py": "662e5207c000d05ee95412c85430fbf1820274ddd287f01c0ea654d50dcbd0ea",
+    "temu_transport.py": "50bb8dd070718d63c953ab40ceae7e9bdb7a36c81b4f7bd72f773e323c932679",
+    "temu_browser.py": "c8ec9a575db064a72626084a28a768442863bec1828b8a402409aaa2e754be96",
+    "temu_native_browser.py": "2d762e4248aa391dc89da51325ec45e30f1bad8482f99e195e1cfebe654c4905",
+    "parser_runtime.py": "2bdb694804349281936afaf5527db26da691f72ce54ab8abf25bcb5f7de27c46",
+    "parser_sites.py": "f8ceb3279cb8662d81b4df1a81c1ac3761603bc45dab1d0f010b45a512de9900",
+    "product_parser.py": "8607c9570f6bf31c82134b7a1fd7a487728b073bcdc31c825e6f2c55c4aca2b2",
+    "clone_links.py": "d3d1ef098e97602e9756685535ec9431354db38f2618196b4857d540b38eb9a5"
+  },
+  "independent_samples": 0,
+  "human_gallery_labels": 0
+}

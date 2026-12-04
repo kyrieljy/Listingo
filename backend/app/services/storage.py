@@ -36,7 +36,13 @@ def public_file_url(settings: Settings, file_path: str | Path) -> str:
     return f"{public_url_base(settings)}/files/{relative.as_posix()}"
 
 
-async def store_upload(upload: UploadFile, settings: Settings) -> Asset:
+async def store_upload(
+    upload: UploadFile,
+    settings: Settings,
+    *,
+    minimum_side: int = 128,
+    private_reference: bool = False,
+) -> Asset:
     if upload.content_type not in ALLOWED_MIME:
         raise HTTPException(status_code=422, detail="仅支持 JPG、PNG、WebP 商品图")
     content = await upload.read(settings.max_upload_bytes + 1)
@@ -51,19 +57,22 @@ async def store_upload(upload: UploadFile, settings: Settings) -> Asset:
             width, height = image.size
     except (UnidentifiedImageError, OSError) as exc:
         raise HTTPException(status_code=422, detail="图片文件损坏或格式不合法") from exc
-    if width < 128 or height < 128:
-        raise HTTPException(status_code=422, detail="图片尺寸至少为 128×128")
+    if width < minimum_side or height < minimum_side:
+        raise HTTPException(status_code=422, detail=f"图片尺寸至少为 {minimum_side}×{minimum_side}")
 
     asset_id = str(uuid4())
     suffix = ALLOWED_MIME[upload.content_type]
-    destination = settings.uploads_dir / f"{asset_id}{suffix}"
+    directory = settings.data_dir / "reference-imports" if private_reference else settings.uploads_dir
+    if private_reference:
+        directory.mkdir(parents=True, exist_ok=True)
+    destination = directory / f"{asset_id}{suffix}"
     destination.write_bytes(content)
     return Asset(
         id=asset_id,
         original_name=Path(upload.filename or f"product{suffix}").name,
         mime_type=upload.content_type,
         file_path=str(destination),
-        url=f"/files/uploads/{destination.name}",
+        url=f"/api/v1/clone/reference-preview/{asset_id}" if private_reference else f"/files/uploads/{destination.name}",
         width=width,
         height=height,
         byte_size=len(content),

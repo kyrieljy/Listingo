@@ -1,0 +1,1480 @@
+[
+  {
+    "id": "B06X9NQ8GX",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B06X9NQ8GX",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09B1CL7HY",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09B1CL7HY",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09B1BQ4RL",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09B1BQ4RL",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0007VO0CQ",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0007VO0CQ",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B003L0OOQM",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B003L0OOQM",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00004S7V8",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00004S7V8",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09B1CZYWR",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09B1CZYWR",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0000CDVD2",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0000CDVD2",
+    "category": "kitchen",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B085B253MD",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B085B253MD",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0CTGNXGSM",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0CTGNXGSM",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09YY8RZJ9",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09YY8RZJ9",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0B9T68W3B",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0B9T68W3B",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0BPK4RBNZ",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0BPK4RBNZ",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0BY1GBHMQ",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0BY1GBHMQ",
+    "category": "tools",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B01H1R0K68",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B01H1R0K68",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0BMLDL5GM",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0BMLDL5GM",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0B48NL6L8",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0B48NL6L8",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0BBR2RL6X",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0BBR2RL6X",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B01GE77QT0",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B01GE77QT0",
+    "category": "thermometers",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00006JNN6",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00006JNN6",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00006JNNE",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00006JNNE",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00006JNNG",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00006JNNG",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00005C550",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00005C550",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00U7XXKGQ",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00U7XXKGQ",
+    "category": "stationery",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B004D2DR0Q",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B004D2DR0Q",
+    "category": "beauty",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B004D2C4Q4",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B004D2C4Q4",
+    "category": "beauty",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B09NQJFR3D",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09NQJFR3D",
+    "category": "beauty",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B01GQ5GQEG",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B01GQ5GQEG",
+    "category": "food",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00Z9YV15A",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00Z9YV15A",
+    "category": "food",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B0002AR018",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B0002AR018",
+    "category": "pet",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "B00PIZ8FOA",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B00PIZ8FOA",
+    "source": "US regression of existing samples, not new holdout",
+    "human_reviewed": false,
+    "country": "us"
+  },
+  {
+    "id": "uk-0385534248",
+    "asin": "0385534248",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/0385534248",
+    "discovered_url": "https://www.amazon.co.uk/Killers-Flower-Moon-Osage-Murders/dp/0385534248",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B09MGFWG9Q",
+    "asin": "B09MGFWG9Q",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B09MGFWG9Q",
+    "discovered_url": "https://www.amazon.co.uk/Apple-iPhone-128GB-Graphite-Renewed/dp/B09MGFWG9Q",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-0593475348",
+    "asin": "0593475348",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/0593475348",
+    "discovered_url": "https://www.amazon.co.uk/Fool-Me-Once-Netflix-Tie/dp/0593475348",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00030ERII",
+    "asin": "B00030ERII",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00030ERII",
+    "discovered_url": "https://www.amazon.co.uk/Gladiator-DVD-Russell-Crowe/dp/B00030ERII",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B01NAEP1AX",
+    "asin": "B01NAEP1AX",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B01NAEP1AX",
+    "discovered_url": "https://www.amazon.co.uk/dp/B01NAEP1AX",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00F45E3D6",
+    "asin": "B00F45E3D6",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00F45E3D6",
+    "discovered_url": "https://www.amazon.co.uk/Logitech-Z150-Speaker-Midnight-Black/dp/B00F45E3D6",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00FSF2OSS",
+    "asin": "B00FSF2OSS",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00FSF2OSS",
+    "discovered_url": "https://www.amazon.co.uk/Logitech-Z200-Speaker-Midnight-Black/dp/B00FSF2OSS",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00544XKK4",
+    "asin": "B00544XKK4",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00544XKK4",
+    "discovered_url": "https://www.amazon.co.uk/Logitech-980-000513-Z120-Stereo-Speakers/dp/B00544XKK4",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B003NIQKQE",
+    "asin": "B003NIQKQE",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B003NIQKQE",
+    "discovered_url": "https://www.amazon.co.uk/Logitech-Z130-Speaker-System-Black/dp/B003NIQKQE",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B000XUQ2LI",
+    "asin": "B000XUQ2LI",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B000XUQ2LI",
+    "discovered_url": "https://www.amazon.co.uk/Logitech-OEM-S150-Speaker-System/dp/B000XUQ2LI",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B0CX23V2ZK",
+    "asin": "B0CX23V2ZK",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B0CX23V2ZK",
+    "discovered_url": "https://www.amazon.co.uk/dp/B0CX23V2ZK",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B0FBGY4C4C",
+    "asin": "B0FBGY4C4C",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B0FBGY4C4C",
+    "discovered_url": "https://www.amazon.co.uk/NIVEA-Advent-Calendar-2025-products/dp/B0FBGY4C4C",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B074P31TWC",
+    "asin": "B074P31TWC",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B074P31TWC",
+    "discovered_url": "https://www.amazon.co.uk/dp/B074P31TWC",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00KGYP8CA",
+    "asin": "B00KGYP8CA",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00KGYP8CA",
+    "discovered_url": "https://www.amazon.co.uk/dp/B00KGYP8CA",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00I4IYNLW",
+    "asin": "B00I4IYNLW",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00I4IYNLW",
+    "discovered_url": "http://www.amazon.co.uk/LEGO-City-60063-Advent-Calendar/dp/B00I4IYNLW",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00HFOCCUK",
+    "asin": "B00HFOCCUK",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00HFOCCUK",
+    "discovered_url": "http://www.amazon.co.uk/Star-Wars-75056-Advent-Calendar/dp/B00HFOCCUK",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00B0IH5WW",
+    "asin": "B00B0IH5WW",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00B0IH5WW",
+    "discovered_url": "http://www.amazon.co.uk/LEGO-City-60024-Advent-Calendar/dp/B00B0IH5WW",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B003A2JCYK",
+    "asin": "B003A2JCYK",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B003A2JCYK",
+    "discovered_url": "http://www.amazon.co.uk/Lego-City-2824-Advent-Calendar/dp/B003A2JCYK",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00I4IXUCA",
+    "asin": "B00I4IXUCA",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00I4IXUCA",
+    "discovered_url": "http://www.amazon.co.uk/LEGO-Friends-41040-Advent-Calendar/dp/B00I4IXUCA",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B091QQB7J5",
+    "asin": "B091QQB7J5",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B091QQB7J5",
+    "discovered_url": "https://www.amazon.co.uk/dp/B091QQB7J5",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-0241542499",
+    "asin": "0241542499",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/0241542499",
+    "discovered_url": "https://www.amazon.co.uk/LEGO-Meet-Minifigures-Exclusive-Minifigure/dp/0241542499",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B000040CNL",
+    "asin": "B000040CNL",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B000040CNL",
+    "discovered_url": "https://www.amazon.co.uk/dp/B000040CNL",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B01GHN88HU",
+    "asin": "B01GHN88HU",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B01GHN88HU",
+    "discovered_url": "https://www.amazon.co.uk/ZEISS-VR-ONE-Plus-2174-931/dp/B01GHN88HU",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B098K7XDSC",
+    "asin": "B098K7XDSC",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B098K7XDSC",
+    "discovered_url": "https://www.amazon.co.uk/Stanley-Thermos-Stainless-Double-Walled-Insulation/dp/B098K7XDSC",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B003U9V7NM",
+    "asin": "B003U9V7NM",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B003U9V7NM",
+    "discovered_url": "http://www.amazon.co.uk/Oral-B-Precision-Replacement-Rechargeable-Toothbrush/dp/B003U9V7NM",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00065HRXM",
+    "asin": "B00065HRXM",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00065HRXM",
+    "discovered_url": "http://www.amazon.co.uk/gp/product/B00065HRXM",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B0019Z7404",
+    "asin": "B0019Z7404",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B0019Z7404",
+    "discovered_url": "http://www.amazon.co.uk/Oral-B-SR18-4-Replacement-Rechargeable-Toothbrush/dp/B0019Z7404",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B096KSRQ5J",
+    "asin": "B096KSRQ5J",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B096KSRQ5J",
+    "discovered_url": "https://www.amazon.co.uk/KitchenAid-KQG351OHOBE-Multi-Purpose-Scissors-Black/dp/B096KSRQ5J",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B07DXTQXCQ",
+    "asin": "B07DXTQXCQ",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B07DXTQXCQ",
+    "discovered_url": "https://www.amazon.co.uk/Sistema-Stainless-Leak-Proof-Phthalate-Insulation/dp/B07DXTQXCQ",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "uk-B00LMDWOEO",
+    "asin": "B00LMDWOEO",
+    "country": "uk",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.uk/dp/B00LMDWOEO",
+    "discovered_url": "https://www.amazon.co.uk/dp/B00LMDWOEO",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0DWDGVHM6",
+    "asin": "B0DWDGVHM6",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0DWDGVHM6",
+    "discovered_url": "https://www.amazon.de/LEGO-Super-Mar…/dp/B0DWDGVHM6",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B087V2DSWQ",
+    "asin": "B087V2DSWQ",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B087V2DSWQ",
+    "discovered_url": "https://www.amazon.de/NIVEA-erfrischende-Feuchtigkeitscreme-pflegende-einziehende/dp/B087V2DSWQ",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B000T735AQ",
+    "asin": "B000T735AQ",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B000T735AQ",
+    "discovered_url": "http://www.amazon.de/LEGO-6176-Duplo-Grundbausteine/dp/B000T735AQ",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0CFVZC2GF",
+    "asin": "B0CFVZC2GF",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0CFVZC2GF",
+    "discovered_url": "https://www.amazon.de/dp/B0CFVZC2GF",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0HGXN8DX3",
+    "asin": "B0HGXN8DX3",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0HGXN8DX3",
+    "discovered_url": "https://www.amazon.de/dp/B0HGXN8DX3",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B07CJHV5PD",
+    "asin": "B07CJHV5PD",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B07CJHV5PD",
+    "discovered_url": "https://www.amazon.de/dp/B07CJHV5PD",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B00R680C84",
+    "asin": "B00R680C84",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B00R680C84",
+    "discovered_url": "https://www.amazon.de/Nivea-Duschen-Geschenkset-Frauen-Pack/dp/B00R680C84",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B01IVDXF4K",
+    "asin": "B01IVDXF4K",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B01IVDXF4K",
+    "discovered_url": "https://www.amazon.de/WMF-elektrisch-Temperaturregulierung-Gabel-Halterung-Induktionstopf/dp/B01IVDXF4K",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0DT1D15C6",
+    "asin": "B0DT1D15C6",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0DT1D15C6",
+    "discovered_url": "https://www.amazon.de/CREATULIZE-Milbensauger-Matratzen-Heating-Lightweight/dp/B0DT1D15C6",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B091K1FMTS",
+    "asin": "B091K1FMTS",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B091K1FMTS",
+    "discovered_url": "https://www.amazon.de/NIVEA-Aluminium-Jasmin-Duft-erfrischender-Deodorant/dp/B091K1FMTS",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0HJDFBBSM",
+    "asin": "B0HJDFBBSM",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0HJDFBBSM",
+    "discovered_url": "https://amazon.de/dp/B0HJDFBBSM",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B000A14RGC",
+    "asin": "B000A14RGC",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B000A14RGC",
+    "discovered_url": "http://amazon.de/WMF-Messerblock-Classic-teilig-Buche/dp/B000A14RGC",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B000FQCISG",
+    "asin": "B000FQCISG",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B000FQCISG",
+    "discovered_url": "https://www.amazon.de/-/en/WMF-Coasters-Present-Cromargan-Stainless/dp/B000FQCISG",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B00008XWOH",
+    "asin": "B00008XWOH",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B00008XWOH",
+    "discovered_url": "https://www.amazon.de/dp/B00008XWOH",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B014FSAOYE",
+    "asin": "B014FSAOYE",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B014FSAOYE",
+    "discovered_url": "https://www.amazon.de/dp/B014FSAOYE",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B06XJ58GCL",
+    "asin": "B06XJ58GCL",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B06XJ58GCL",
+    "discovered_url": "https://www.amazon.de/Fiskars-Fischentschupper-Gesamtlänge-Edelstahl-Essential/dp/B06XJ58GCL",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B00MVHKTZQ",
+    "asin": "B00MVHKTZQ",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B00MVHKTZQ",
+    "discovered_url": "http://www.amazon.de/Anker-Steckdosen-Ladegerät-PowerIQ-Technologie-Schwarz/dp/B00MVHKTZQ",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B09P43D2RY",
+    "asin": "B09P43D2RY",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B09P43D2RY",
+    "discovered_url": "https://www.amazon.de/dp/B09P43D2RY",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B07YJMXBHT",
+    "asin": "B07YJMXBHT",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B07YJMXBHT",
+    "discovered_url": "https://www.amazon.de/Anker-PowerCore-Powerbank-Ladegerät-Delivery/dp/B07YJMXBHT",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0DRN7Y3F5",
+    "asin": "B0DRN7Y3F5",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0DRN7Y3F5",
+    "discovered_url": "https://www.amazon.de/Adapter-Netzteil-Ladeger%C3%A4t-Schnellladeger%C3%A4t-Ladestecker/dp/B0DRN7Y3F5",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0D3LS9RWB",
+    "asin": "B0D3LS9RWB",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0D3LS9RWB",
+    "discovered_url": "https://www.amazon.de/ZKAPOR-Ladeger%C3%A4t-Netzteil-Schnellladeger%C3%A4t-Samsung-Wei%C3%9F/dp/B0D3LS9RWB",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B07RPYWCZB",
+    "asin": "B07RPYWCZB",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B07RPYWCZB",
+    "discovered_url": "https://www.amazon.de/dp/B07RPYWCZB",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B07GWWDPYW",
+    "asin": "B07GWWDPYW",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B07GWWDPYW",
+    "discovered_url": "https://www.amazon.de/Anker-Ladegerät-PowerPort-Wandladegerät-Delivery-Weiß/dp/B07GWWDPYW",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0BSH2PGHT",
+    "asin": "B0BSH2PGHT",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0BSH2PGHT",
+    "discovered_url": "https://www.amazon.de/Ravensburger-17561-Hogwarts-Interior-Children/dp/B0BSH2PGHT",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B0CNGS6HDY",
+    "asin": "B0CNGS6HDY",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B0CNGS6HDY",
+    "discovered_url": "https://www.amazon.de/-/en/dp/B0CNGS6HDY",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B09Q6BJ742",
+    "asin": "B09Q6BJ742",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B09Q6BJ742",
+    "discovered_url": "https://www.amazon.de/-/en/Charger-3-Port-Supply-MacBook-Galaxy-black/dp/B09Q6BJ742",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B09HXRSX21",
+    "asin": "B09HXRSX21",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B09HXRSX21",
+    "discovered_url": "https://www.amazon.de/Baseus-Ladege...versorgung-Ladestation-schwarz/dp/B09HXRSX21",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B07W5JKHFZ",
+    "asin": "B07W5JKHFZ",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B07W5JKHFZ",
+    "discovered_url": "https://www.amazon.de/Logitech-Master-Performance-Maus-ultraschnellem-Glas-Tracking/dp/B07W5JKHFZ",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B00385X4HA",
+    "asin": "B00385X4HA",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B00385X4HA",
+    "discovered_url": "https://www.amazon.de/dp/B00385X4HA",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "de-B07GMJB34H",
+    "asin": "B07GMJB34H",
+    "country": "de",
+    "platform": "amazon",
+    "url": "https://www.amazon.de/dp/B07GMJB34H",
+    "discovered_url": "https://www.amazon.de/Mogel-Verlag-Belratti/dp/B07GMJB34H",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B010CK58K4",
+    "asin": "B010CK58K4",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B010CK58K4",
+    "discovered_url": "https://www.amazon.co.jp/dp/B010CK58K4",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B017HGYWR6",
+    "asin": "B017HGYWR6",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B017HGYWR6",
+    "discovered_url": "https://www.amazon.co.jp/dp/B017HGYWR6",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B01AC1BON8",
+    "asin": "B01AC1BON8",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B01AC1BON8",
+    "discovered_url": "https://www.amazon.co.jp/dp/B01AC1BON8",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-4295011436",
+    "asin": "4295011436",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/4295011436",
+    "discovered_url": "https://www.amazon.co.jp/dp/4295011436",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B07NPP56FR",
+    "asin": "B07NPP56FR",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B07NPP56FR",
+    "discovered_url": "https://www.amazon.co.jp/dp/B07NPP56FR",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B07QXV6N1B",
+    "asin": "B07QXV6N1B",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B07QXV6N1B",
+    "discovered_url": "https://www.amazon.co.jp/%E3%82%A2%E3%83%B3%E3%82%AB%E3%83%BC-Anker-PowerCore/dp/B07QXV6N1B",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B08F5MLWC9",
+    "asin": "B08F5MLWC9",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B08F5MLWC9",
+    "discovered_url": "https://www.amazon.co.jp/Fire-HD-10-Plus-32GB/dp/B08F5MLWC9",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B09C49XNB8",
+    "asin": "B09C49XNB8",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B09C49XNB8",
+    "discovered_url": "https://www.amazon.co.jp/dp/B09C49XNB8",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0BVHDRQQX",
+    "asin": "B0BVHDRQQX",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0BVHDRQQX",
+    "discovered_url": "http://amazon.co.jp/dp/B0BVHDRQQX",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B07K6XHF11",
+    "asin": "B07K6XHF11",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B07K6XHF11",
+    "discovered_url": "https://www.amazon.co.jp/dp/B07K6XHF11",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B01934ZJFY",
+    "asin": "B01934ZJFY",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B01934ZJFY",
+    "discovered_url": "http://www.amazon.co.jp/dp/B01934ZJFY",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B07S77LJHB",
+    "asin": "B07S77LJHB",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B07S77LJHB",
+    "discovered_url": "https://www.amazon.co.jp/dp/B07S77LJHB",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B07RBKY6TX",
+    "asin": "B07RBKY6TX",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B07RBKY6TX",
+    "discovered_url": "https://www.amazon.co.jp/dp/B07RBKY6TX",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B007T3CGIU",
+    "asin": "B007T3CGIU",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B007T3CGIU",
+    "discovered_url": "http://www.amazon.co.jp/dp/B007T3CGIU",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0B974B9TH",
+    "asin": "B0B974B9TH",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0B974B9TH",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0B974B9TH",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0BV9VY9JB",
+    "asin": "B0BV9VY9JB",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0BV9VY9JB",
+    "discovered_url": "https://www.amazon.co.jp/-/en/dp/B0BV9VY9JB",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0CZ92YM8G",
+    "asin": "B0CZ92YM8G",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0CZ92YM8G",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0CZ92YM8G",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B01L6REYLG",
+    "asin": "B01L6REYLG",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B01L6REYLG",
+    "discovered_url": "https://www.amazon.co.jp/dp/B01L6REYLG",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0HC7SMXJX",
+    "asin": "B0HC7SMXJX",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0HC7SMXJX",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0HC7SMXJX",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B07QMH8KGL",
+    "asin": "B07QMH8KGL",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B07QMH8KGL",
+    "discovered_url": "https://www.amazon.co.jp/dp/B07QMH8KGL",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B08DFDCZD1",
+    "asin": "B08DFDCZD1",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B08DFDCZD1",
+    "discovered_url": "https://www.amazon.co.jp/dp/B08DFDCZD1",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0FJ8VT574",
+    "asin": "B0FJ8VT574",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0FJ8VT574",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0FJ8VT574",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0FJ8YGVM7",
+    "asin": "B0FJ8YGVM7",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0FJ8YGVM7",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0FJ8YGVM7",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0FJSG5S8G",
+    "asin": "B0FJSG5S8G",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0FJSG5S8G",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0FJSG5S8G",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0FJSBR8K6",
+    "asin": "B0FJSBR8K6",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0FJSBR8K6",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0FJSBR8K6",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0BJ1SSV1P",
+    "asin": "B0BJ1SSV1P",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0BJ1SSV1P",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0BJ1SSV1P",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0BBZVG891",
+    "asin": "B0BBZVG891",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0BBZVG891",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0BBZVG891",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0BBZV97Z7",
+    "asin": "B0BBZV97Z7",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0BBZV97Z7",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0BBZV97Z7",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0GK95JC87",
+    "asin": "B0GK95JC87",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0GK95JC87",
+    "discovered_url": "https://www.amazon.co.jp/dp/B0GK95JC87",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "jp-B0051N254U",
+    "asin": "B0051N254U",
+    "country": "jp",
+    "platform": "amazon",
+    "url": "https://www.amazon.co.jp/dp/B0051N254U",
+    "discovered_url": "http://www.amazon.co.jp/dp/B0051N254U",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B082DK55GW",
+    "asin": "B082DK55GW",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B082DK55GW",
+    "discovered_url": "https://www.amazon.com.br/Tramontina-Tesoura-Pelos-Unhas-Bebes/dp/B082DK55GW",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B076M9RP6F",
+    "asin": "B076M9RP6F",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B076M9RP6F",
+    "discovered_url": "https://www.amazon.com.br/Poltrona-Atlântida-Basic-92013009-Tramontina/dp/B076M9RP6F",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B076MK3ZYN",
+    "asin": "B076MK3ZYN",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B076MK3ZYN",
+    "discovered_url": "https://www.amazon.com.br/Tramontina-23422108-Faca-para-Preto/dp/B076MK3ZYN",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B076KC5Y43",
+    "asin": "B076KC5Y43",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B076KC5Y43",
+    "discovered_url": "https://www.amazon.com.br/Tramontina-43301012-Arco-Serra-Amarelo/dp/B076KC5Y43",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0764NKX9S",
+    "asin": "B0764NKX9S",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0764NKX9S",
+    "discovered_url": "https://amazon.com.br/dp/B0764NKX9S",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0CVV86RP3",
+    "asin": "B0CVV86RP3",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0CVV86RP3",
+    "discovered_url": "https://amazon.com.br/dp/B0CVV86RP3",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B09NQPBMSY",
+    "asin": "B09NQPBMSY",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B09NQPBMSY",
+    "discovered_url": "https://www.amazon.com.br/Logitech-S.../dp/B09NQPBMSY",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0006NZJ66",
+    "asin": "B0006NZJ66",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0006NZJ66",
+    "discovered_url": "https://amazon.com.br/dp/B0006NZJ66",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0B115YKL5",
+    "asin": "B0B115YKL5",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0B115YKL5",
+    "discovered_url": "https://www.amazon.com.br/Logitech-M.../dp/B0B115YKL5",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B095BWTTTH",
+    "asin": "B095BWTTTH",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B095BWTTTH",
+    "discovered_url": "https://www.amazon.com.br/Marcador-Página-Adesivo-12X44Mm-brw/dp/B095BWTTTH",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B01CZXF4XW",
+    "asin": "B01CZXF4XW",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B01CZXF4XW",
+    "discovered_url": "https://www.amazon.com.br/Papel-sulfite-chamex-office-A4/dp/B01CZXF4XW",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B076X7GFFK",
+    "asin": "B076X7GFFK",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B076X7GFFK",
+    "discovered_url": "https://www.amazon.com.br/Fritadeira-Deep-Philco-53801033-Preto/dp/B076X7GFFK",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0DWBSBTLB",
+    "asin": "B0DWBSBTLB",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0DWBSBTLB",
+    "discovered_url": "https://amazon.com.br/dp/B0DWBSBTLB",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B076TX37KT",
+    "asin": "B076TX37KT",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B076TX37KT",
+    "discovered_url": "https://amazon.com.br/dp/B076TX37KT",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0CNY3S53V",
+    "asin": "B0CNY3S53V",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0CNY3S53V",
+    "discovered_url": "https://amazon.com.br/dp/B0CNY3S53V",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0FGRXX3NN",
+    "asin": "B0FGRXX3NN",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0FGRXX3NN",
+    "discovered_url": "https://www.amazon.com.br/gp/product/B0FGRXX3NN",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0F4L1SBV3",
+    "asin": "B0F4L1SBV3",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0F4L1SBV3",
+    "discovered_url": "https://amazon.com.br/AOC-Monitor-120Hz-22B35HM23-Gaming/dp/B0F4L1SBV3",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B09ZN7NVRX",
+    "asin": "B09ZN7NVRX",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B09ZN7NVRX",
+    "discovered_url": "https://amazon.com.br/EcoL%C3%A1pis-Supersoft-Met%C3%A1licas-Faber-Castell-120712SOFTMET/dp/B09ZN7NVRX",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0BWNN2482",
+    "asin": "B0BWNN2482",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0BWNN2482",
+    "discovered_url": "https://amazon.com.br/dp/B0BWNN2482",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0FPBN8M2R",
+    "asin": "B0FPBN8M2R",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0FPBN8M2R",
+    "discovered_url": "https://www.amazon.com.br/PHILIPS-Ambilight-55PUG8929-78-Freesync/dp/B0FPBN8M2R",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B09NMQKHPF",
+    "asin": "B09NMQKHPF",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B09NMQKHPF",
+    "discovered_url": "https://www.amazon.com.br/dp/B09NMQKHPF",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0G6XNT35H",
+    "asin": "B0G6XNT35H",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0G6XNT35H",
+    "discovered_url": "https://amazon.com.br/dp/B0G6XNT35H",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0CCJXV795",
+    "asin": "B0CCJXV795",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0CCJXV795",
+    "discovered_url": "https://amazon.com.br/Philips-Ambilight-55PUG7908-78-Bluetooth/dp/B0CCJXV795",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0DFRSDH9P",
+    "asin": "B0DFRSDH9P",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0DFRSDH9P",
+    "discovered_url": "https://amazon.com.br/dp/B0DFRSDH9P",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0F7M1YN3L",
+    "asin": "B0F7M1YN3L",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0F7M1YN3L",
+    "discovered_url": "https://amazon.com.br/Smart-Philco-Dolby-Audio-P32CRA/dp/B0F7M1YN3L",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B015CH1JIW",
+    "asin": "B015CH1JIW",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B015CH1JIW",
+    "discovered_url": "https://www.amazon.com.br/Drive-Cruzer-Ultra-SanDisk-Pendrives/dp/B015CH1JIW",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B00DQG9OZ2",
+    "asin": "B00DQG9OZ2",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B00DQG9OZ2",
+    "discovered_url": "https://www.amazon.com.br/Drive-Ultra-SanDisk-Pendrives-Preto/dp/B00DQG9OZ2",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0B7NV73PJ",
+    "asin": "B0B7NV73PJ",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0B7NV73PJ",
+    "discovered_url": "https://www.amazon.com.br/SanDisk-Cartão-memória-microSDXC-adaptador/dp/B0B7NV73PJ",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B09729YMPT",
+    "asin": "B09729YMPT",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B09729YMPT",
+    "discovered_url": "https://amazon.com.br/dp/B09729YMPT",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  },
+  {
+    "id": "br-B0DLH4S9JP",
+    "asin": "B0DLH4S9JP",
+    "country": "br",
+    "platform": "amazon",
+    "url": "https://www.amazon.com.br/dp/B0DLH4S9JP",
+    "discovered_url": "https://amazon.com.br/dp/B0DLH4S9JP",
+    "source": "Frozen independent country holdout; no result-based replacement; no previous ASIN overlap",
+    "human_reviewed": false
+  }
+]

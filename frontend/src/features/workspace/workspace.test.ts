@@ -1,4 +1,6 @@
 import preferencePickerSource from './ModelPreferencePicker.vue?raw'
+import batchEntrySource from './WorkspaceBatchEntry.vue?raw'
+import generateButtonSource from './WorkspaceGenerateButton.vue?raw'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
@@ -41,6 +43,7 @@ import aplusPanelRawSource from './APlusPhasePanel.vue?raw'
 import generationErrorsRawSource from './generation-errors.ts?raw'
 import batchHistoryRawSource from './BatchHistoryDrawer.vue?raw'
 import batchModalRawSource from './BatchHostingModal.vue?raw'
+import batchShellSource from './BatchHostingShell.vue?raw'
 import batchTaskCardSource from './BatchTaskCard.vue?raw'
 import imageTextEditPanelSource from './ImageTextEditPanel.vue?raw'
 import watermarkMenuSource from './WatermarkDownloadMenu.vue?raw'
@@ -56,26 +59,26 @@ const workspaceSuiteCss = readFileSync(new URL('./workspace-suite.css', import.m
 const frontendNginxConf = readFileSync(new URL('../../../nginx.conf', import.meta.url), 'utf8')
 
 describe('workspace model', () => {
-  it('keeps the user-facing phase entries in order, with video and agent as disabled coming-soon nav items', () => {
+  it('opens clone in place of video and retains the Agent placeholder', () => {
     expect(phaseDefinitions.map((item) => item.label)).toEqual([
       '商品套图',
       'A+详情',
-      '视频',
+      '爆款复刻',
       'Agent与画布',
     ])
-    expect(phaseDefinitions.map((item) => item.key)).toContain('video')
+    expect(phaseDefinitions.map((item) => item.key)).toContain('clone')
     expect(phaseDefinitions.map((item) => item.key)).toContain('agent')
     expect(workspaceSource).not.toContain('VideoPhasePanel')
     expect(workspaceSource).not.toContain('listVideoJobs')
   })
 
-  it('closes the Agent and video phase entries as disabled coming soon nav items', () => {
+  it('keeps only Agent disabled', () => {
     const disabledRule = workspaceSuiteCss.match(/\.phase-rail button\.disabled\s*\{([^}]*)\}/)?.[1] ?? ''
     const badgeRule = workspaceSuiteCss.match(/\.phase-rail \.phase-soon-badge\s*\{([^}]*)\}/)?.[1] ?? ''
     const normalizedDisabledRule = disabledRule.replace(/\s+/g, '')
     const normalizedBadgeRule = badgeRule.replace(/\s+/g, '')
 
-    expect(workspaceSource).toContain("const disabledPhaseKeys = new Set<PhaseKey>(['agent', 'video'])")
+    expect(workspaceSource).toContain("const disabledPhaseKeys = new Set<PhaseKey>(['agent'])")
     expect(workspaceSource).toContain('!isPhaseDisabled(item.key)')
     expect(workspaceSource).toContain('if (isPhaseDisabled(key)) return')
     expect(workspaceSource).toContain(':class="{ active: phase === item.key, disabled: isPhaseDisabled(item.key) }"')
@@ -185,8 +188,9 @@ describe('workspace model', () => {
     expect(apiClientSource).toContain("api.post('/batch-jobs/validation-fixtures', { business_type: businessType }, { timeout: GENERATION_REQUEST_TIMEOUT_MS })")
     expect(apiClientSource).toContain('/api/v1/batch-jobs/selection-download')
     expect(workspaceSource).toContain("import BatchHostingModal from './BatchHostingModal.vue'")
-    expect(workspaceSource).toContain('批量生成托管')
-    expect(aplusPanelSource).toContain('批量生成托管')
+    expect(workspaceSource).toContain('<WorkspaceBatchEntry')
+    expect(aplusPanelSource).toContain('<WorkspaceBatchEntry')
+    expect(batchEntrySource).toContain('批量生成托管')
     expect(workspaceSource).toContain('business-type="suite"')
     expect(aplusPanelSource).toContain('business-type="aplus"')
     expect(batchModalSource).toContain('getWorkspaceConfig')
@@ -225,14 +229,15 @@ describe('workspace model', () => {
     expect(batchHistorySource).toContain('cancelBatchJob')
     expect(batchHistorySource).toContain('批量任务正在生成中，无法取消')
     expect(batchHistorySource).toContain('batch-task-generating')
-    expect(batchHistorySource).toContain('width="600"')
+    expect(batchHistorySource).toContain('width="min(600px, 100vw)"')
     expect(batchHistorySource).toContain('batch-history-batch-main')
     expect(batchHistorySource).toContain(':class="{ checked: taskChecked(item.id) }"')
     expect(batchHistorySource).toContain('if (selectedCount.value > 0)')
     expect(batchHistorySource).toContain('toggleTask(item)')
     expect(batchHistorySource).not.toContain('batch-progress-track')
     expect(workspaceSuiteCss).not.toContain('.batch-progress-track')
-    expect(batchHistorySource).not.toContain('retryFailedBatchJob')
+    expect(batchHistorySource).toContain('retryFailedBatchJob')
+    expect(batchHistorySource).toContain("businessType==='clone' && selected")
     expect(batchHistorySource).not.toContain('batchDownloadUrl')
     expect(batchModalSource).toContain('任务已在后台运行，可在消息中心查看结果')
     expect(batchModalSource).toContain('selectHistory: [BatchSelectionPayload]')
@@ -273,7 +278,8 @@ describe('workspace model', () => {
     expect(workspaceSuiteCss).toContain('width: 542px;')
     expect(workspaceSuiteCss).toContain('overflow-x: hidden;')
     expect(workspaceSuiteCss).toContain('object-fit: contain;')
-    expect(batchModalSource).toContain('批量生成托管')
+    expect(batchShellSource).toContain('批量生成托管')
+    expect(batchModalSource).toContain('<BatchHostingShell')
     expect(batchModalSource).not.toContain('请选择托管业务类型')
     expect(batchModalSource).not.toContain('生成张数')
     expect(batchModalSource).not.toContain('模型偏好')
@@ -453,7 +459,8 @@ describe('workspace model', () => {
   it('removes the redundant suite panel title while keeping the mobile close control', () => {
     expect(workspaceSource).not.toContain('上传商品图，一键生成完整电商套图')
     expect(workspaceSource).not.toContain('class="panel-heading"')
-    expect(workspaceSource).toContain('class="mobile-close"')
+    expect(workspaceSource).toContain('@close="mobileOpen=false"')
+    expect(batchEntrySource).toContain('aria-label="关闭参数"')
   })
 
   it('builds custom image allocation with a maximum of four per category', () => {
@@ -598,7 +605,7 @@ describe('workspace model', () => {
 
   it('hides image type names from result cards', () => {
     expect(resultGridSource).not.toContain('item.image_type')
-    expect(resultGridSource).toContain('第 {{ item.index + 1 }} 张 · {{ item.status }}')
+    expect(resultGridSource).toContain('第 {{ displayIndex(item) }} 张 · {{ item.status }}')
   })
 
   it('offers ZIP and long image download formats', () => {
@@ -669,7 +676,7 @@ describe('workspace model', () => {
       /function onBatchHostingEntryClick\(\)\s*\{\s*if \(requireAuthForModelAction\(\)\) return\s*if \(authStore.canUseBatchGeneration\) openSuiteBatch\(\)/,
     )
     expect(workspaceSource).toContain('@require-auth="requireAuthForModelAction"')
-    expect(workspaceSource).toContain('<APlusPhasePanel v-if="phase===\'aplus\'" ref="aplusPanel" @open-pricing="openPricing" @require-auth="requireAuthForModelAction" />')
+    expect(workspaceSource).toContain('<APlusPhasePanel v-else-if="phase===\'aplus\'" ref="aplusPanel" @open-pricing="openPricing" @require-auth="requireAuthForModelAction" />')
     expect(workspaceSource).toContain('<BatchHostingModal v-model:open="suiteBatchOpen" business-type="suite" :suite-form="form" @select-history="openSuiteBatchSelection" @require-auth="requireAuthForModelAction" />')
 
     expect(aplusPanelSource).toContain("'require-auth': []")
@@ -680,9 +687,9 @@ describe('workspace model', () => {
     )
     expect(aplusPanelSource).toContain("if (!authStore.isAuthenticated) return '请先登录'")
     expect(workspaceSource).toContain("if (!authStore.isAuthenticated) return '请先登录'")
-    expect(aplusPanelSource).toContain('@click="onBatchHostingEntryClick"')
+    expect(aplusPanelSource).toContain('@open="onBatchHostingEntryClick"')
     expect(aplusPanelSource).toContain('需要升级订阅解锁批量生成功能')
-    expect(aplusPanelSource).toContain('a-tooltip')
+    expect(batchEntrySource).toContain('<a-tooltip :title="hint">')
     expect(aplusPanelSource).toContain('@require-auth="emit(\'require-auth\')"')
     expect(batchModalSource).toContain("'require-auth': []")
     expect(batchModalSource).toMatch(/emit\('update:open', false\)\s*emit\('require-auth'\)/)
@@ -757,10 +764,11 @@ describe('workspace model', () => {
   })
 
   it('removes user-facing progress percentages from active generation buttons', () => {
-    expect(workspaceSource).toContain("submittingGeneration ? '正在提交'")
+    expect(workspaceSource).toContain(':busy="submittingGeneration"')
+    expect(generateButtonSource).toContain("busy ? '生成中…' : `生成图片 ${count} 张`")
     expect(workspaceSource).toContain('followSubmittedSuiteJob')
     expect(workspaceSource).not.toContain('正在处理 ${job?.progress')
-    expect(aplusPanelSource).toContain("planning ? '生成方案中' : generating ? '生成图片中'")
+    expect(aplusPanelSource).toContain(':busy="planning || generating"')
     expect(aplusPanelSource).not.toContain('生成方案 ${planJob?.progress')
     expect(aplusPanelSource).not.toContain('生成图片 ${generationJob?.progress')
   })
@@ -899,7 +907,7 @@ describe('workspace model', () => {
     expect(aplusPanelSource).toContain('createOptimisticGenerationJob')
     expect(aplusPanelSource).toContain('const createdPlan = preservePendingAplusItems(await createAplusPlanJob(planPayload), planJob.value)')
     expect(aplusPanelSource).toContain('const createdGeneration = preservePendingAplusItems(await createAplusGenerationJob(generationPayload), generationJob.value)')
-    expect(aplusPanelSource).toContain('生成图片 ${plannedResultCount} 张')
+    expect(aplusPanelSource).toContain('<WorkspaceGenerateButton :count="plannedResultCount"')
     expect(aplusPanelSource).not.toContain('生成模块方案 · 共 ${selectedModuleTotal} 张')
     expect(aplusPanelSource).not.toContain('确认模块后生成图片')
     expect(aplusPanelSource).not.toContain('模块方案确认后')
@@ -1091,7 +1099,7 @@ describe('workspace model', () => {
 
   it('keeps the A+ showcase unframed, compact and horizontally scrollable on mobile', () => {
     const stageRule = workspaceSuiteCss.match(/\.aplus-empty-stage\.aplus-showcase-stage\s*\{([^}]*)\}/)?.[1] ?? ''
-    const hoverRule = workspaceSuiteCss.match(/\.aplus-showcase-card:hover,[^{]+\.aplus-showcase-card:focus-visible\s*\{([^}]*)\}/)?.[1] ?? ''
+    const hoverRule = workspaceSuiteCss.match(/\.aplus-showcase-card\.is-current\s*\{([^}]*)\}/)?.[1] ?? ''
     const mobileRule = workspaceSuiteCss.match(/\.aplus-showcase-gallery\s*\{\s*height: 336px;([^}]*)\}/)?.[1] ?? ''
     const normalizedStage = stageRule.replace(/\s+/g, '')
     const normalizedHover = hoverRule.replace(/\s+/g, '')

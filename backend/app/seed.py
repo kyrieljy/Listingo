@@ -32,6 +32,8 @@ HELLOBABYGO_IMAGE_URL = "https://api.hellobabygo.com/v1/images/generations"
 HELLOBABYGO_VIDEO_URL = "https://api.hellobabygo.com/v1/videos"
 
 AUXILIARY_PROMPT_PRESETS = [
+    ("clone-style", "爆款复刻：参考风格", "按参考图生成风格复刻编辑指令。", "clone_style.md"),
+    ("clone-faithful", "爆款复刻：高度复刻", "按参考图生成高度复刻编辑指令。", "clone_faithful.md"),
     ("product-vision", "商品视觉事实提取", "读取商品参考图，输出供核心 Meta Prompt 使用的结构化事实。", "product_vision_v1.md"),
     ("copywriting-assist", "AI 卖点帮写", "结合平台、市场、语言与商品事实进行事实型卖点改写。", "copywriting_assist_v1.md"),
     ("edit-rewrite", "二次编辑提示词转写", "将用户修改要求转写为保持商品本体的图片编辑提示词。", "edit_rewrite_v1.md"),
@@ -433,7 +435,9 @@ def seed_database(session: Session, *, admin_phone: str = "18928268686", product
         content = (PROMPT_PATH.parent / filename).read_text(encoding="utf-8")
         content_sha256 = hashlib.sha256(content.encode("utf-8")).hexdigest().upper()
         if auxiliary:
-            if code == "copywriting-assist":
+            if code == "copywriting-assist" or (
+                code in {"clone-style", "clone-faithful"} and not auxiliary.active_version_id
+            ):
                 active_version = (
                     session.get(PromptVersion, auxiliary.active_version_id)
                     if auxiliary.active_version_id
@@ -446,7 +450,10 @@ def seed_database(session: Session, *, admin_phone: str = "18928268686", product
                         version_no=max((item.version_no for item in versions), default=0) + 1,
                         content=content,
                         content_sha256=content_sha256,
-                        change_note="升级 AI 帮写 Prompt：接入完整场景与卖点 workflow",
+                        change_note=(
+                            "升级 AI 帮写 Prompt：接入完整场景与卖点 workflow"
+                            if code == "copywriting-assist" else "初始化爆款复刻提示词"
+                        ),
                     )
                     session.add(version)
                     session.flush()

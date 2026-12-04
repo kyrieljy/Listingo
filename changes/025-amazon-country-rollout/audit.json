@@ -1,0 +1,34 @@
+{
+  "frozen_at": "2026-12-01T07:37:03.202248+00:00",
+  "implementation_sha256": "2cec99ee4fc4bdca498d42341f3125c5e9e8e3d076837edd9cd0d10766a5886c",
+  "manifest_sha256": "051690bc54d98ff8d3c782da8a11e3e1311440f3867a3cf5e7ca4d8de74d5997",
+  "country_manifests": {
+    "uk-holdout.json": "915d9cb786bacbe9ab7e1c25ec41836c09c9a279be0de1e7fcc4a653191bdd7f",
+    "de-holdout.json": "e2eed6ba0faf23d2561034a0669aa7e5ff6a0f21fa657cbbbdb695d494933bdc",
+    "jp-holdout.json": "7778f6d9d62fba1ee9c498e11e2816444f2cc924342449cdcb7c0ef55bcadcb9",
+    "br-holdout.json": "b644c78345c6a7788a42c9cebedb233ccc44527e0d1546aa5144b6cb10cd33a3"
+  },
+  "independent_counts": {
+    "uk": 30,
+    "de": 30,
+    "jp": 30,
+    "br": 30
+  },
+  "previous_asin_overlap": 0,
+  "us_regression_cases": 31,
+  "expected_rounds": 3,
+  "cache_enabled": false,
+  "native_browser": true,
+  "network_profile": "existing fixed system egress with encrypted DNS and pinned targets; no proxy rotation",
+  "candidate_sites_enabled_only_in_disposable_database": true,
+  "note": "Keep every failure; no sample replacement; opening flags remain disabled until reviewed",
+  "final_implementation_sha256": "2bc98a18592df66ab2edfc36309fee6f04dabd74d95163559faedc9a45cd0639",
+  "post_benchmark_changes": [
+    "HTTP input upgrade and cross-country redirect checks",
+    "100px verified-reference boundary with unchanged 128px product upload default",
+    "accurate no-usable-image error",
+    "stop loading and close context before browser shutdown",
+    "Windows default browser fallback to installed Edge"
+  ],
+  "final_api_evidence": "data/exports/amazon-multicountry/api-join/report.json"
+}

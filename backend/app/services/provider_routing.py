@@ -31,6 +31,14 @@ FALLBACK_ROLE: ProviderRouteRole = "backup1"
 VALID_PROVIDER_ROUTE_ROLES: set[str] = set(ROUTE_SLOT_ORDER)
 
 PROVIDER_ROUTE_DEFINITIONS: dict[str, dict[str, Any]] = {
+    "clone": {
+        "category": "爆款复刻", "title": "速度", "description": "Image 2.6 Flare 参考图编辑。",
+        "capability": "image", "operation": "edit", "default_chain": DEFAULT_ROUTE_CHAINS["clone"],
+    },
+    "clone_quality": {
+        "category": "爆款复刻", "title": "质量", "description": "Image 2.6 Sunburst 参考图编辑。",
+        "capability": "image", "operation": "edit", "default_chain": DEFAULT_ROUTE_CHAINS["clone_quality"],
+    },
     "suite_fidelity": {
         "category": "套图",
         "title": "速度",

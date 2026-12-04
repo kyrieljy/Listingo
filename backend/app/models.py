@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint, Float, false
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -105,6 +105,7 @@ class AnalyticsEvent(Base):
     market: Mapped[str] = mapped_column(String(80), default="", index=True)
     language: Mapped[str] = mapped_column(String(80), default="", index=True)
     metadata_json: Mapped[str] = mapped_column(Text, default="{}")
+
     ip_address: Mapped[str] = mapped_column(String(80), default="")
     user_agent: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
@@ -453,6 +454,7 @@ class Asset(Base, TimestampMixin):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
     user_id: Mapped[str | None] = mapped_column(ForeignKey("app_user.id"), nullable=True, index=True)
+    is_user_upload: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     original_name: Mapped[str] = mapped_column(String(255))
     mime_type: Mapped[str] = mapped_column(String(80))
     file_path: Mapped[str] = mapped_column(String(1000))
@@ -461,6 +463,95 @@ class Asset(Base, TimestampMixin):
     height: Mapped[int] = mapped_column(Integer)
     byte_size: Mapped[int] = mapped_column(Integer)
     sha256: Mapped[str] = mapped_column(String(64))
+
+class CloneImport(Base, TimestampMixin):
+    __tablename__ = "clone_import"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("app_user.id"), index=True)
+    source_url: Mapped[str] = mapped_column(Text)
+    platform: Mapped[str] = mapped_column(String(30))
+    status: Mapped[str] = mapped_column(String(30), default="queued", index=True)
+    title: Mapped[str] = mapped_column(String(255), default="")
+    asset_ids_json: Mapped[str] = mapped_column(Text, default="[]")
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    error_code: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    origin: Mapped[str] = mapped_column(String(20), default="user", index=True)
+    entry: Mapped[str] = mapped_column(String(20), default="single")
+    asin: Mapped[str | None] = mapped_column(String(10), nullable=True, index=True)
+    site: Mapped[str | None] = mapped_column(String(30), nullable=True, index=True)
+    product_id: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
+    adapter_version: Mapped[str] = mapped_column(String(60), default="legacy")
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    metadata_json: Mapped[str] = mapped_column(Text, default="{}")
+    selected_count: Mapped[int] = mapped_column(Integer, default=0)
+    selected_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class OneBoundAccount(Base):
+    __tablename__ = "onebound_account"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    credentials: Mapped[str] = mapped_column(Text)
+    pricing_json: Mapped[str] = mapped_column(Text, default="{}")
+    daily_budget_mills: Mapped[int] = mapped_column(Integer, default=0)
+    balance_mills: Mapped[int | None] = mapped_column(Integer,nullable=True)
+    warning_mills: Mapped[int] = mapped_column(Integer,default=0)
+    requests_per_minute: Mapped[int] = mapped_column(Integer,default=60)
+    concurrency: Mapped[int] = mapped_column(Integer, default=1)
+
+
+class OneBoundCall(Base):
+    __tablename__ = "onebound_call"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    import_id: Mapped[str] = mapped_column(String(36), index=True)
+    provider_action: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    account_id: Mapped[int] = mapped_column(Integer, index=True)
+    site: Mapped[str] = mapped_column(String(30))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    reserved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    status: Mapped[str] = mapped_column(String(32), default="reserved")
+    estimated_mills: Mapped[int] = mapped_column(Integer)
+    confirmed_mills: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    gallery_json: Mapped[str | None] = mapped_column(Text, nullable=True)
+    remote_job_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    remote_request_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+
+
+class ParserSiteConfig(Base, TimestampMixin):
+    __tablename__ = "parser_site_config"
+    site: Mapped[str] = mapped_column(String(30), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(Boolean, default=False)
+    adapter_version: Mapped[str] = mapped_column(String(60))
+    concurrency: Mapped[int] = mapped_column(Integer, default=3)
+    timeout_seconds: Mapped[int] = mapped_column(Integer, default=60)
+
+
+class ParserAttempt(Base, TimestampMixin):
+    __tablename__ = "parser_attempt"
+    __table_args__ = (UniqueConstraint("import_id", "number", name="uq_parser_attempt_number"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    import_id: Mapped[str] = mapped_column(ForeignKey("clone_import.id"), index=True)
+    number: Mapped[int] = mapped_column(Integer)
+    adapter_version: Mapped[str] = mapped_column(String(60))
+    status: Mapped[str] = mapped_column(String(30), default="running")
+    image_count: Mapped[int] = mapped_column(Integer, default=0)
+    error_code: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    duration_ms: Mapped[float] = mapped_column(Float, default=0)
+    queue_ms: Mapped[float] = mapped_column(Float, default=0)
+    stages_json: Mapped[str] = mapped_column(Text, default="[]")
+    result_json: Mapped[str] = mapped_column(Text, default="{}")
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class ParserQualityReport(Base, TimestampMixin):
+    __tablename__ = "parser_quality_report"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    site: Mapped[str] = mapped_column(String(30), index=True)
+    adapter_version: Mapped[str] = mapped_column(String(60), index=True)
+    reviewed_by: Mapped[str] = mapped_column(ForeignKey("app_user.id"))
+    passed: Mapped[bool] = mapped_column(Boolean, default=False)
+    report_json: Mapped[str] = mapped_column(Text)
+
 
 class GenerationJob(Base, TimestampMixin):
     __tablename__ = "generation_job"
@@ -701,3 +792,11 @@ class ExecutionLog(Base):
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     dry_run: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+
+
+class CloneImportConsent(Base):
+    __tablename__ = "clone_import_consent"
+    user_id: Mapped[str] = mapped_column(ForeignKey("app_user.id"), primary_key=True)
+    version: Mapped[str] = mapped_column(String(40))
+    remember: Mapped[bool] = mapped_column(Boolean, default=False)
+    accepted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

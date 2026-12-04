@@ -1,5 +1,46 @@
 # Listingo Design QA
 
+## 2026-12-01 爆款复刻右侧静态展示专项
+
+final result: passed
+
+本结论仅覆盖本次欢迎展示区。下方历史报告原样保留，其状态不代表本次专项，也不因本次专项通过而被改写。
+
+### 视觉依据与实际页面
+
+- Source: `C:/Users/54901/AppData/Local/Temp/codex-clipboard-6a6716d5-e8ce-43c8-b227-c51a5869b549.png`（1536×972）；红框删除依据为 `codex-clipboard-616bdea8-b3cb-403c-9e61-d75f9d931ab4.png`；标签位置依据为 `codex-clipboard-549a0264-5850-417f-8079-2ff2123a5665.png`。
+- 用户后续修改优先：默认灰底；标题缩小；音箱图片真实透明但保留卡片白底；“复刻生成”标签变窄并居中跨在上边框。
+- Implementation: `http://127.0.0.1:5173/app/clone`，无任务、未登录状态，官方内置生图生成的八张商品图片。
+- Final screenshot: `.codepilot-uploads/clone-showcase-qa/pc-final.jpg`（1905×1054，包含页脚的 full-page capture）。
+- CSS viewport: 1920×1000、DPR 1。页面可用宽度受滚动条影响；比较只截右侧内容，不比较浏览器框架。组合图各面板统一缩放到最大900 CSS显示像素宽，不主张像素级一一对应。
+- Full-view comparison: `.codepilot-uploads/clone-showcase-qa/comparison-final.jpg`。
+- Focused card comparison: `.codepilot-uploads/clone-showcase-qa/comparison-cards-final.jpg`。
+
+### 检查结果与迭代
+
+- 结构与素材：原图、三张错落参考图、一大三小结果图及图标连接均已接入；八图加载成功，无占位素材。说明段、括号补充和底部三步卡片已删除。
+- 第一轮 PC 检查发现：卡片高度按整个窗口计算导致右侧窄栏比例偏高；改为依赖内容区宽度的 cqw 单位。最终卡片比例见 focused comparison。
+- 手机原图最初图片盒高282、父盒高242，存在溢出隐患；改为图片绝对定位并 object-fit:contain 后，两者高度均242，商品完整。
+- 灰底使用现有 `--canvas`（实测 rgb(242,243,245)）；原图卡片内白底实测 rgb(255,255,255)。紫色波浪背景已停用。
+- 音箱源 WebP 已验证 RGBA、alpha范围(0,255)，保留原白底身份图及透明编辑记录。没有使用用户API或用户计费链路。
+- 标题最终 PC 最大42px、手机32px；PC标签宽173px、结果卡宽约486px，标签上下跨过边框；手机标签宽158px、卡片宽312px，同样跨边框。
+- 1920、1440、1280宽度及390手机宽度检查无页面横向溢出。手机纵向滚动可看到结果拼图；侧栏语言设置可切换，随后已恢复原值。
+- 128项已有前端测试与新增2项展示/结果切换测试通过；新增测试覆盖无任务静态展示、恢复结果隐藏演示、开始新任务恢复演示。最终类型检查及构建通过。
+
+### 已知限制
+
+- 本地后端未运行：订阅和站点列表接口返回服务不可用，控制台有既有 mounted-hook/API 错误。本次没有修改这些接口，未进行真实登录、商品解析、付费生图或生产验收。
+- 构建保留已有的大分包提示，不影响本次静态素材加载。
+- 早期 viewport JPEG截图出现临时低分辨率；最终使用可见浏览器的 full-page capture，已重新生成并检查清晰对比图。
+- 没有剩余 P0/P1/P2 视觉问题；生成摄影图与参考图中的商品细节并非同一原始照片，属于按参考重新生成素材的预期差异。
+- 未提交Git，未发布生产。
+
+---
+
+## 历史报告（保留）
+
+# Listingo Design QA
+
 final result: blocked
 
 ## Source Of Truth
@@ -93,3 +134,26 @@ Comparison history: first QA attempt blocked by missing browser-rendered evidenc
 - Full paid Live validation still requires valid API keys and, for video/image reference flows, a public `LISTINGO_PUBLIC_ASSET_BASE_URL`.
 - Server runtime Provider keys, SMS credentials, user data and enabled route choices are intentionally not synchronized through Git.
 - The frontend production build may continue to warn about a large bundled chunk; this is a known local-demo performance warning, not a functional failure.
+
+
+## 2026-12-01 爆款复刻左侧参数栏统一
+
+final result: passed
+
+- 依据：本地套图、A+ 参数栏实际截图及现有 form-section、section-title、field-grid、generate-button 样式；截图 `.codepilot-uploads/clone-sidebar-qa/suite-reference.jpg`、`aplus-reference.jpg`。
+- 最终页面：`http://127.0.0.1:5173/app/clone`，PC 1440×1000、手机390×844。PC 截图 `clone-pc-final.jpg`；手机抽屉截图 `clone-mobile.jpg`；三栏对照 `sidebar-comparison.jpg`（统一按 x72..470 裁出参考左栏，按原尺寸并排比较）。
+- 编号分区、细分隔线、398px 左栏宽度、白底输入、126px 上传区、表单标签、底部生成按钮及禁用态均与套图/A+ 对齐。支持站点说明折叠，原两条链接图片高度保留。
+- 已验证自定义语言折叠后保留、生成偏好切换及还原、手机抽屉打开、无横向溢出；12项相关组件测试通过，类型检查和生产构建通过。
+- 既有本地后端未运行，站点/订阅接口不可用；未验证真实解析及生图。曾因开发服务器停止导致预览无法连接，恢复本机Vite服务后已重新打开页面并保存最终截图。
+- 右侧展示素材及已有任务逻辑不作改动。无剩余P0/P1/P2视觉问题；未提交Git或生产发布。
+
+
+## 2026-12-01 耳机参考图库差异化修正
+
+final result: passed
+
+- 用户反馈：原三张耳机参考图角度变化不明显，堆叠后近似重复。
+- 保留中间完整主图；官方内置生图生成左侧耳垫/金属连接件特写及右侧木桌/笔记本/绿植场景。均采用同一耳机身份参考。
+- 页面已改用 headphones-detail.webp / headphones-1.webp / headphones-lifestyle.webp，三者实际加载成功，屏幕阅读描述同步区分。
+- PC1920×1000截图：`.codepilot-uploads/clone-showcase-qa/headphones-distinct-pc.jpg`。实际叠图左露出耳垫纹理，右露出木桌绿植，主图保持完整商品，差异可直接辨认。
+- 类型检查与构建通过；未改业务接口、未提交或发布。

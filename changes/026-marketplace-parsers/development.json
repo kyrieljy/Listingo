@@ -1,0 +1,65 @@
+[
+  {
+    "id": "temu-us-development",
+    "platform": "temu",
+    "url": "https://www.temu.com/us/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "source": "https://www.temu.com/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "note": "Historical development candidate with explicit regional path; not independent or availability-verified."
+  },
+  {
+    "id": "temu-uk-development",
+    "platform": "temu",
+    "url": "https://www.temu.com/uk/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "source": "https://www.temu.com/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "note": "Historical development candidate with explicit regional path; not independent or availability-verified."
+  },
+  {
+    "id": "temu-de-development",
+    "platform": "temu",
+    "url": "https://www.temu.com/de/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "source": "https://www.temu.com/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "note": "Historical development candidate with explicit regional path; not independent or availability-verified."
+  },
+  {
+    "id": "temu-jp-development",
+    "platform": "temu",
+    "url": "https://www.temu.com/jp/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "source": "https://www.temu.com/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "note": "Historical development candidate with explicit regional path; not independent or availability-verified."
+  },
+  {
+    "id": "temu-br-development",
+    "platform": "temu",
+    "url": "https://www.temu.com/br/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "source": "https://www.temu.com/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "note": "Historical development candidate with explicit regional path; not independent or availability-verified."
+  },
+  {
+    "id": "taobao-candidate",
+    "platform": "taobao",
+    "url": "https://item.taobao.com/item.htm?id=989353253481",
+    "source": "https://www.de18.com/edu/article/1293.html",
+    "note": "公开文章中的候选商品链接，商品当前存活性及完整图库未人工确认。"
+  },
+  {
+    "id": "1688-candidate",
+    "platform": "1688",
+    "url": "https://detail.1688.com/offer/915539170209.html",
+    "source": "https://www.youtube.com/watch?v=Xy_lGAqXPH8",
+    "note": "公开商家视频展示的 offerId 转为标准详情页，商品当前存活性及完整图库未人工确认。"
+  },
+  {
+    "id": "tmall-development",
+    "platform": "tmall",
+    "url": "https://detail.tmall.com/item.htm?id=881280651752",
+    "source": "https://www.mcpworld.com/zh/detail/74f68689df920891b3a4e5bb361a797d",
+    "note": "Public candidate, not human verified."
+  },
+  {
+    "id": "pinduoduo-development",
+    "platform": "pinduoduo",
+    "url": "https://mobile.yangkeduo.com/goods.html?goods_id=340397494388",
+    "source": "https://tiptop.cn/ddtool_help.html",
+    "note": "Public historical candidate, not human verified."
+  }
+]

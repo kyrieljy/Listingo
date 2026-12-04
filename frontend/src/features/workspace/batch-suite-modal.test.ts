@@ -19,6 +19,29 @@ vi.mock('../../api/client', async (original) => ({
 }))
 
 describe('batch suite modal', () => {
+  it.each(['suite','aplus'] as const)('preserves one %s task and its batch settings on reopen', async businessType => {
+    const wrapper = mount(BatchHostingModal, {
+      props:{open:true,businessType,suiteForm:createDefaultWorkspaceForm()},
+      global:{stubs:{'a-modal':defineComponent({template:'<div><slot name="title"/><slot/></div>'}),BatchHistoryDrawer:true}},
+    })
+    await flushPromises()
+    const first=wrapper.findAllComponents(BatchTaskCard)[0]!
+    first.vm.$emit('update',{...(first.props('task') as BatchTaskDraft),sellingPoints:'保留的商品内容'})
+    wrapper.findAllComponents(BatchTaskCard)[1]!.vm.$emit('delete')
+    await flushPromises()
+    const language=wrapper.findAll<HTMLSelectElement>('.batch-global-grid select')[2]!
+    const value=language.element.options[language.element.options.length-1]!.value
+    await language.setValue(value)
+    const taskId=(wrapper.findComponent(BatchTaskCard).props('task') as BatchTaskDraft).id
+    const globalBefore=JSON.stringify(wrapper.findComponent(BatchTaskCard).props('globalParams'))
+    await wrapper.setProps({open:false})
+    await wrapper.setProps({open:true,suiteForm:{...createDefaultWorkspaceForm(),language:'中文'}})
+    await flushPromises()
+    expect(wrapper.findAllComponents(BatchTaskCard)).toHaveLength(1)
+    expect(wrapper.findComponent(BatchTaskCard).props('task')).toMatchObject({id:taskId,sellingPoints:'保留的商品内容'})
+    expect(JSON.stringify(wrapper.findComponent(BatchTaskCard).props('globalParams'))).toBe(globalBefore)
+    wrapper.unmount()
+  })
   it('submits 100 configured products and prevents a 101st card', async () => {
     const form = createDefaultWorkspaceForm()
     form.mode = 'custom'

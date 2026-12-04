@@ -615,15 +615,15 @@ defineExpose({ openHistoryJob, startNewTask, dryRun })
               </figure>
               <i class="video-empty-arrow" />
               <figure class="video-result-poster">
-                <img src="/demo/video-skincare-result.png" alt="" />
+                <img src="/demo/video-skincare-result.webp" alt="" />
               </figure>
               <article class="video-preview-phone">
-                <img src="/demo/video-skincare-hero.png" alt="" />
+                <img src="/demo/video-skincare-hero.webp" alt="" />
               </article>
               <div class="video-frame-strip">
-                <img src="/demo/video-skincare-frame-01.png" alt="" />
-                <img src="/demo/video-skincare-frame-02.png" alt="" />
-                <img src="/demo/video-skincare-frame-03.png" alt="" />
+                <img src="/demo/video-skincare-frame-01.webp" alt="" />
+                <img src="/demo/video-skincare-frame-02.webp" alt="" />
+                <img src="/demo/video-skincare-frame-03.webp" alt="" />
               </div>
             </div>
           </section>

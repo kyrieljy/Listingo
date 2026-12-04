@@ -49,11 +49,11 @@ vi.mock('./analytics', () => ({
 }))
 
 vi.mock('/demo/video-skincare-source.png', () => ({ default: '/demo/video-skincare-source.png' }))
-vi.mock('/demo/video-skincare-result.png', () => ({ default: '/demo/video-skincare-result.png' }))
-vi.mock('/demo/video-skincare-hero.png', () => ({ default: '/demo/video-skincare-hero.png' }))
-vi.mock('/demo/video-skincare-frame-01.png', () => ({ default: '/demo/video-skincare-frame-01.png' }))
-vi.mock('/demo/video-skincare-frame-02.png', () => ({ default: '/demo/video-skincare-frame-02.png' }))
-vi.mock('/demo/video-skincare-frame-03.png', () => ({ default: '/demo/video-skincare-frame-03.png' }))
+vi.mock('/demo/video-skincare-result.webp', () => ({ default: '/demo/video-skincare-result.webp' }))
+vi.mock('/demo/video-skincare-hero.webp', () => ({ default: '/demo/video-skincare-hero.webp' }))
+vi.mock('/demo/video-skincare-frame-01.webp', () => ({ default: '/demo/video-skincare-frame-01.webp' }))
+vi.mock('/demo/video-skincare-frame-02.webp', () => ({ default: '/demo/video-skincare-frame-02.webp' }))
+vi.mock('/demo/video-skincare-frame-03.webp', () => ({ default: '/demo/video-skincare-frame-03.webp' }))
 
 const failedVideoJob = (): VideoJob => ({
   id: 'video-job-1',

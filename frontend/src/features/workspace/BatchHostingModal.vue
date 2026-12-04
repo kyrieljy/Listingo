@@ -8,7 +8,6 @@ import {
   ExclamationCircleOutlined,
   MinusOutlined,
   PlusOutlined,
-  RocketOutlined,
 } from '@ant-design/icons-vue'
 import { message } from 'ant-design-vue'
 import {
@@ -45,8 +44,10 @@ import {
 } from './workspace-model'
 import BatchHistoryDrawer from './BatchHistoryDrawer.vue'
 import BatchTaskCard from './BatchTaskCard.vue'
+import BatchHostingShell from './BatchHostingShell.vue'
 import SuiteStructureConfig from './SuiteStructureConfig.vue'
 import { useAuthStore } from '../auth/auth-store'
+import { useDraftSession } from './draft-session'
 import {
   suiteStructureValid,
   effectiveSuiteParams,
@@ -76,6 +77,9 @@ const emit = defineEmits<{
   'require-auth': []
 }>()
 const authStore = useAuthStore()
+const session = useDraftSession(() => authStore.user?.id)
+const configSession = useDraftSession(() => authStore.user?.id)
+let initialized = false
 
 const fallbackConfig: WorkspaceConfig = {
   max_upload_bytes: 0,
@@ -164,22 +168,44 @@ function trackBatchEvent(eventName: string, eventType = 'click', metadata: Recor
 watch(() => props.open, async (open) => {
   if (!open) return
   trackBatchEvent('batch_modal_view', 'view')
-  globalParams.value = createBatchGlobalParams(props.businessType, props.suiteForm, props.aplusForm)
-  if (tasks.value.length < 2) tasks.value = createDefaultBatchTasks()
+  if (!initialized) {
+    globalParams.value = createBatchGlobalParams(props.businessType, props.suiteForm, props.aplusForm)
+    initialized = true
+  }
+  const current = configSession.checkpoint()
   if (!configLoaded.value) {
     try {
-      config.value = await getWorkspaceConfig()
+      const loaded = await getWorkspaceConfig()
+      if (!current()) return
+      config.value = loaded
       configLoaded.value = true
     } catch {
-      config.value = fallbackConfig
+      if (current()) config.value = fallbackConfig
     }
   }
 }, { immediate: true })
 
 watch(() => props.businessType, () => {
+  session.invalidate()
+  initialized = false
   globalParams.value = createBatchGlobalParams(props.businessType, props.suiteForm, props.aplusForm)
   tasks.value = createDefaultBatchTasks()
 })
+
+watch(() => authStore.user?.id, () => {
+  session.invalidate()
+  initialized = false
+  globalParams.value = createBatchGlobalParams(props.businessType)
+  config.value = fallbackConfig
+  configLoaded.value = false
+  tasks.value = createDefaultBatchTasks()
+  submitting.value = false
+  historyOpen.value = false
+  submitNotice.value = ''
+  highlightedTaskIds.value = new Set()
+  aiWriteRuns.clear()
+  emit('update:open', false)
+}, { flush: 'sync' })
 
 watch(taskValidationDetails, (details) => {
   const invalidIds = new Set(details.map((item) => item.taskId))
@@ -425,6 +451,7 @@ function openBatchHistory() {
 
 function clearBatchDraft() {
   if (submitting.value) return
+  session.invalidate()
   trackBatchEvent('batch_clear_click', 'click')
   tasks.value = createDefaultBatchTasks()
   submitNotice.value = ''
@@ -436,6 +463,7 @@ async function uploadTaskFiles(index: number, files: File[]) {
   const task = tasks.value[index]
   if (!task) return
   const taskId = task.id
+  const current = session.checkpoint()
   updateTask(index, { ...task, uploading: true, uploadError: '' })
   const queue = [...files]
   const uploaded: Asset[] = []
@@ -447,6 +475,7 @@ async function uploadTaskFiles(index: number, files: File[]) {
       }
     })
     await Promise.all(workers)
+    if (!current()) return
     const latest = tasks.value[index]
     if (!latest || latest.id !== taskId) return
     updateTask(index, {
@@ -459,6 +488,7 @@ async function uploadTaskFiles(index: number, files: File[]) {
       aiSuggestion: '',
     })
   } catch {
+    if (!current()) return
     const latest = tasks.value[index]
     if (!latest || latest.id !== taskId) return
     updateTask(index, { ...latest, uploading: false, uploadError: '上传失败，请重新选择图片', confirmed: false })
@@ -471,6 +501,7 @@ async function aiWriteTask(index: number) {
   if (!task) return
   trackBatchEvent('batch_ai_copywriting_click', 'click', { task_index: index, asset_count: task.assets.length })
   const taskId = task.id
+  const current = session.checkpoint()
   const runId = nextAiWriteRun(taskId)
   updateTask(index, { ...task, aiWriting: true, aiWriteOpen: false, aiSuggestionEditing: false }, { keepAiRun: true })
   try {
@@ -483,6 +514,7 @@ async function aiWriteTask(index: number) {
       // 非 admin 强制 live，前台无开关、无法选择 dryrun（021）
       dry_run: authStore.isAdmin ? Boolean(globalParams.value.dry_run) : false,
     })
+    if (!current()) return
     const latest = tasks.value[index]
     if (!latest || latest.id !== taskId) return
     if (aiWriteRuns.get(taskId) !== runId) {
@@ -499,6 +531,7 @@ async function aiWriteTask(index: number) {
       confirmed: false,
     }, { keepAiRun: true })
   } catch {
+    if (!current()) return
     const latest = tasks.value[index]
     if (latest?.id === taskId) updateTask(index, { ...latest, aiWriting: false }, { keepAiRun: true })
     message.error(props.businessType === 'aplus' ? 'AI 转写失败' : 'AI 帮写失败')
@@ -514,55 +547,39 @@ async function submitBatch() {
   }
   submitNotice.value = ''
   highlightedTaskIds.value = new Set()
+  const current = session.checkpoint()
   submitting.value = true
   try {
     const payload = buildBatchPayload(props.businessType, globalParams.value, tasks.value)
     trackBatchEvent('batch_submit', 'submit', { submitted_tasks: tasks.value.length, estimated_outputs: summary.value.estimatedImages })
     await createBatchJob(payload)
+    if (!current()) return
     historyOpen.value = true
     message.success('任务已在后台运行，可在消息中心查看结果')
   } catch (error: unknown) {
+    if (!current()) return
     if (authStore.showInsufficientBeans(error)) return
     message.error(userFacingApiErrorMessage(error) || '批量生成托管提交失败')
   } finally {
-    submitting.value = false
+    if (current()) submitting.value = false
   }
 }
 </script>
 
 <template>
-  <a-modal
-    :open="open"
-    :footer="null"
-    width="1180px"
-    wrap-class-name="batch-hosting-modal-wrap"
-    @update:open="emit('update:open', $event)"
-  >
-    <template #title>
-      <div class="batch-modal-title">
-        <span><RocketOutlined />批量生成托管</span>
-        <em>{{ businessLabel }}</em>
-      </div>
-    </template>
-
-    <div class="batch-modal-toolbar">
+  <BatchHostingShell :open="open" :business-label="businessLabel" :description="businessDescription" @update:open="emit('update:open', $event)">
+    <template #toolbar>
       <button type="button" class="ghost-action" :disabled="submitting" @click="clearBatchDraft"><DeleteOutlined />清空</button>
       <button type="button" class="ghost-action" @click="openBatchHistory"><ClockCircleOutlined />生成记录</button>
-    </div>
-    <Transition name="batch-notice">
-      <div v-if="submitNotice" class="batch-submit-notice" role="alert">
-        <ExclamationCircleOutlined />
-        <span>{{ submitNotice }}</span>
-      </div>
-    </Transition>
-
-    <div class="batch-business-lock">
-      <i><RocketOutlined /></i>
-      <div>
-        <b>{{ businessLabel }}批量生成</b>
-        <span>{{ businessDescription }}</span>
-      </div>
-    </div>
+    </template>
+    <template #notice>
+      <Transition name="batch-notice">
+        <div v-if="submitNotice" class="batch-submit-notice" role="alert">
+          <ExclamationCircleOutlined />
+          <span>{{ submitNotice }}</span>
+        </div>
+      </Transition>
+    </template>
 
     <section class="batch-global-panel">
       <header>
@@ -655,5 +672,5 @@ async function submitBatch() {
     </footer>
 
     <BatchHistoryDrawer v-model:open="historyOpen" :business-type="businessType" @select-tasks="emit('selectHistory', $event)" />
-  </a-modal>
+  </BatchHostingShell>
 </template>

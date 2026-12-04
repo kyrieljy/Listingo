@@ -2,3 +2,7 @@ node_modules
 dist
 .env*
 *.log
+src/assets/clone-showcase/*
+!src/assets/clone-showcase/*-360.webp
+!src/assets/clone-showcase/*-480.webp
+!src/assets/clone-showcase/*-960.webp

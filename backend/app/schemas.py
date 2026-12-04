@@ -48,6 +48,7 @@ class AssetOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: str
+    sha256: str = ""
     original_name: str
     mime_type: str
     url: str
@@ -540,10 +541,16 @@ class WorkspaceConfigOut(BaseModel):
 
 class BatchItemCreate(BaseModel):
     copywriting_record_id: str | None = Field(default=None, max_length=36)
-    asset_ids: list[str] = Field(min_length=1, max_length=6)
+    asset_ids: list[str] = Field(default_factory=list, max_length=6)
+    clone_params: dict[str, Any] | None = None
     name: str = Field(default="", max_length=200)
     selling_points: str = Field(default="", max_length=6000)
     overrides: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def require_product_assets(self):
+        if self.clone_params is None and not self.asset_ids: raise ValueError("请上传商品图")
+        return self
 
     @field_validator("asset_ids")
     @classmethod
@@ -554,10 +561,19 @@ class BatchItemCreate(BaseModel):
 
 
 class BatchJobCreate(BaseModel):
-    business_type: Literal["suite", "aplus"]
+    business_type: Literal["suite", "aplus", "clone"]
     global_params: dict[str, Any] = Field(default_factory=dict)
     items: list[BatchItemCreate] = Field(min_length=1, max_length=100)
     notification_config: dict[str, Any] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def validate_business_assets(self):
+        for item in self.items:
+            if self.business_type == "clone":
+                if item.clone_params is None: raise ValueError("复刻任务需要参考链接解析记录及图片选择")
+            elif not 1 <= len(item.asset_ids) <= 6:
+                raise ValueError("套图和A+商品原图数量必须为1～6张")
+        return self
 
 
 class BatchItemOut(BaseModel):

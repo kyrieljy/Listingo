@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-12-01T09:18:34.368161+00:00",
+  "kind": "development-snapshot-not-independent-holdout-freeze",
+  "files": {
+    "backend/app/services/parser_sites.py": "3c04ca5ef541873eea2c42f4321cd528abc7d25d2758e59caaefa73a7b85fd49",
+    "backend/app/services/product_parser.py": "4e98e29893c91ad7ce82dae2b1138a34b454cf72bc2457c19e78f900ac84f44a",
+    "backend/app/services/product_browser.py": "e56a3b831f433a58f8e313069cee5bc78d319bacfeee379b9e098ccdedf4375a",
+    "backend/app/services/parser_runtime.py": "8b3e2d86dc6feaf1c56317ba380a28d7337eb3d6a9620e8243cfdb2269184662",
+    "backend/app/services/parser_access.py": "e1bc6e8a929a1cf4822cc79afadd399d29684faa75e292740597864e2274c6cf",
+    "backend/app/services/clone_links.py": "77aabdef72570dc7a21ff6115080a407556f37d3a04976967c4c02504864eb87",
+    "backend/app/services/clone_jobs.py": "0b4dc8b71be80f66fe044ad97263832eb783649fb9de5b808b691b76eb1e4362",
+    "backend/app/services/parser_metrics.py": "512bc8451486e9ce78dbf2b81ead3ab91069dffeb2fe6b9c098b732523e142f3",
+    "backend/app/api/clone.py": "8c926f6aa0918100f096b6f9fe6066d52f1897e1692c7e073cc1676d04c3c7fc",
+    "backend/app/api/parser_admin.py": "d3fb4cf5ec2da31c5c1259e17250ca53d5bf1f2fd54fb693c654e8c0fa4b381b",
+    "backend/app/models.py": "6bdfb6130f14baa8c834bf1ff678eb4588132dab4c5dc0a08904df3efa75afdd",
+    "backend/migrations/versions/708192a3b4c5_product_identity.py": "c4c94325a60b2313a01bc9073d525486a9a77c073ee4d20fffddaf961e7bb70e",
+    "scripts/product_acceptance.py": "e78b5bf3f9acdc42408e882ba7c8bf23e1f7b6e34a11bd11da3790ecbe4c5a44",
+    "scripts/clone_parser_smoke.py": "5704c88abac46853883ba1fc2f3193e52b7364c52035251d7c993a4800f845af",
+    "frontend/src/features/admin/LinkParserPanel.vue": "bfd16ca84d2c80cbe66871e7ca4ebf5e0c04ad25fb8d106f9ed3f3fe0125b6ca",
+    "frontend/src/features/workspace/CloneSourceEditor.vue": "0fdfc137ddcae9d40cd163911e2375ca47c4386eaa7e0d46949482424e3d3eb2"
+  },
+  "development_manifest_sha256": "97b9c3b873107a30b677fc1b32cedde789fcbe3fa30b7f83cdef4f8df30ed509",
+  "independent_sample_count": 0,
+  "human_reviewed_product_count": 0
+}

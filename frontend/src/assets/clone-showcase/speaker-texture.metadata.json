@@ -1,0 +1,10 @@
+{
+  "tool": "official built-in image_gen__imagegen",
+  "model": "tool-managed; version not exposed",
+  "reference": "source-original.png",
+  "prompt": "Macro upper-right front corner of same black speaker: textured leather, thin rounded rectangular gold trim, dense black woven grille, warm beige studio, no branding or text.",
+  "original_path": "C:\\Users\\54901\\.codex\\generated_images\\01a230eb-9ff5-7bd3-bea5-7e1a737edd3b\\exec-967ea617-b46c-4064-8b6d-d4a9ebfdeb19.png",
+  "output": "speaker-texture.webp",
+  "width": 1200,
+  "height": 675
+}

@@ -468,6 +468,11 @@ async def run_generation_job(
         if not job:
             return
         is_dry_run = job.dry_run
+        is_clone = json.loads(job.params_json).get("business_type") == "clone"
+    if is_clone:
+        from backend.app.services.clone_jobs import run_clone_job
+        await run_clone_job(job_id, session_factory, settings, cipher)
+        return
     if is_dry_run:
         _run_dryrun_job(job_id, session_factory, settings)
         return
@@ -1005,9 +1010,16 @@ async def _run_live_item(
                 session.commit()
             return
         item.status = "running"
-        prompt = generation_prompt_from_item(item)
+        prompt = item.prompt_text if params.get("business_type") == "clone" else generation_prompt_from_item(item)
         provider_display_names = provider_display_names_by_code(session, provider_codes)
         record_image_prompt(session, job_id=job.id, item_id=item.id, prompt=prompt)
+
+    def effective_provider(session, code):
+        provider = cached_provider_by_code(session, code)
+        if provider and params.get("business_type") == "clone":
+            from backend.app.services.clone_jobs import clone_provider
+            return clone_provider(provider, aspect_ratio, params.get("_clone_resolution", "2K"))
+        return provider
 
     async def generate(provider_code: str) -> bytes:
         with session_factory() as session:
@@ -1015,12 +1027,12 @@ async def _run_live_item(
             job = session.get(GenerationJob, item.job_id) if item else None
             if not item or not job or job.status in CANCEL_REQUESTED_STATUSES:
                 raise RuntimeError(USER_CANCELLED_ERROR)
-            provider = cached_provider_by_code(session, provider_code)
+            provider = effective_provider(session, provider_code)
             if not provider or not provider.encrypted_api_key:
                 raise RuntimeError(f"Provider {provider_code} 不可用")
             input_urls = (
                 [public_file_url(settings, path) for path in asset_paths]
-                if provider_requires_public_urls(provider) and asset_paths
+                if provider_requires_public_urls(provider) and asset_paths and params.get("business_type") != "clone"
                 else None
             )
             provider_id = provider.id
@@ -1059,7 +1071,12 @@ async def _run_live_item(
             prompt_versions = params.get("_prompt_versions") or {}
             safety_prompt = session.get(PromptVersion, prompt_versions.get("content-safety-review"))
             llm_default = _enabled_provider(session, "llm", "default")
-            llm_fallback = _enabled_provider(session, "llm", "fallback")
+            try:
+                llm_fallback = _enabled_provider(session, "llm", "fallback")
+            except RuntimeError:
+                if params.get("business_type") != "clone":
+                    raise
+                llm_fallback = llm_default
             if not safety_prompt:
                 raise RuntimeError("内容安全审计 Prompt 版本不存在")
         try:
@@ -1127,7 +1144,7 @@ async def _run_live_item(
                 instruction="Live 初始生成",
                 file_path=str(destination),
                 url=f"/files/results/{result_name}",
-                metadata_json=safe_json({"dry_run": False, "provider": used_code, "requested_size": provider_requested_image_size(cached_provider_by_code(session, used_code), aspect_ratio), "actual_size": [width, height]}),
+                metadata_json=safe_json({"dry_run": False, "provider": used_code, "requested_size": provider_requested_image_size(effective_provider(session, used_code), aspect_ratio), "actual_size": [width, height]}),
             )
             session.add(version)
             session.flush()
@@ -1154,7 +1171,7 @@ async def _run_live_item(
                     node="image_generate",
                     provider_id=item.provider_id,
                     status="succeeded",
-                    request_summary=safe_json({"route_symbol": "#@", "aspect_ratio": aspect_ratio, "requested_size": provider_requested_image_size(cached_provider_by_code(session, used_code), aspect_ratio), "prompt_chars": len(prompt)}),
+                    request_summary=safe_json({"route_symbol": "#@", "aspect_ratio": aspect_ratio, "requested_size": provider_requested_image_size(effective_provider(session, used_code), aspect_ratio), "prompt_chars": len(prompt)}),
                     response_summary=safe_json({"url": version.url, "bytes": len(image_bytes)}),
                     dry_run=False,
                 )
@@ -1240,19 +1257,26 @@ async def create_live_regenerated_child_version(
     safety_prompt: PromptVersion,
 ) -> GenerationVersion:
     aspect_ratio = str(params.get("aspect_ratio") or "1:1")
-    route_key = suite_route_key(str(params.get("model_preference") or "fidelity"))
+    is_clone = params.get("business_type") == "clone"
+    if is_clone:
+        route_key = "clone_quality" if params.get("model_preference") == "quality" else "clone"
+    else:
+        route_key = suite_route_key(str(params.get("model_preference") or "fidelity"))
     image_codes, preferred_code = regenerate_provider_route(session, item, route_key)
     provider_display_names = provider_display_names_by_code(session, image_codes)
-    prompt = generation_prompt_from_item(item)
+    prompt = item.prompt_text if is_clone else generation_prompt_from_item(item)
     record_image_prompt(session, job_id=item.job_id, item_id=item.id, prompt=prompt, instruction="regenerate")
 
     async def generate(provider_code: str) -> bytes:
         provider = cached_provider_by_code(session, provider_code)
         if not provider or not provider.encrypted_api_key:
             raise RuntimeError(f"Provider {provider_code} is unavailable")
+        if is_clone:
+            from backend.app.services.clone_jobs import clone_provider
+            provider = clone_provider(provider, aspect_ratio, params["_clone_resolution"])
         input_urls = (
             [public_file_url(settings, path) for path in original_paths]
-            if provider_requires_public_urls(provider) and original_paths
+            if not is_clone and provider_requires_public_urls(provider) and original_paths
             else None
         )
         async with provider_slot(settings.max_provider_concurrency):
@@ -1395,8 +1419,16 @@ async def create_live_child_version(
     llm_default = _enabled_provider(session, "llm", "default")
     llm_fallback = _enabled_provider(session, "llm", "fallback")
     params = json.loads(job.params_json)
-    asset_ids = json.loads(job.asset_ids_json)
-    original_paths = [asset.file_path for asset in session.scalars(select(Asset).where(Asset.id.in_(asset_ids))).all()]
+    is_clone = params.get("business_type") == "clone"
+    if is_clone:
+        from backend.app.services.clone_jobs import clone_item_aspect_ratio, clone_item_inputs, template_resolution
+        reference, products = clone_item_inputs(session, params, item.index)
+        original_paths = [reference.file_path, *(asset.file_path for asset in products)]
+        params["aspect_ratio"] = clone_item_aspect_ratio(params, reference)
+        params["_clone_resolution"] = template_resolution(session.get(PromptVersion, job.prompt_version_id).content)
+    else:
+        asset_ids = json.loads(job.asset_ids_json)
+        original_paths = [asset.file_path for asset in session.scalars(select(Asset).where(Asset.id.in_(asset_ids))).all()]
     client = ProviderClient()
     prompt_versions = params.get("_prompt_versions") or {}
     safety_prompt = session.get(PromptVersion, prompt_versions.get("content-safety-review"))
@@ -1418,9 +1450,16 @@ async def create_live_child_version(
             safety_prompt,
         )
 
-    image_codes = route_provider_codes(session, image_edit_route(params.get("model_preference")))
+    route_key = image_edit_route(params.get("model_preference"))
+    if is_clone:
+        route_key = "clone_quality" if params.get("model_preference") == "quality" else "clone"
+    image_codes = route_provider_codes(session, route_key)
     provider_display_names = provider_display_names_by_code(session, image_codes)
-    edit_prompt = session.get(PromptVersion, prompt_versions.get("edit-rewrite"))
+    edit_prompt_id = prompt_versions.get("edit-rewrite")
+    if is_clone and not edit_prompt_id:
+        from backend.app.services.runtime_cache import active_prompt_version_id
+        edit_prompt_id = active_prompt_version_id(session, "edit-rewrite")
+    edit_prompt = session.get(PromptVersion, edit_prompt_id) if edit_prompt_id else None
     if not edit_prompt:
         raise RuntimeError("二次编辑 Prompt 版本不存在")
     input_paths = [current.file_path, *original_paths]
@@ -1430,7 +1469,7 @@ async def create_live_child_version(
         llm_fallback,
         cipher,
         edit_prompt.content,
-        json.dumps({"instruction": instruction, "original_prompt": json.loads(item.prompt_text)}, ensure_ascii=False),
+        json.dumps({"instruction": instruction, "original_prompt": item.prompt_text if is_clone else json.loads(item.prompt_text)}, ensure_ascii=False),
         image_paths=input_paths,
     )
     try:
@@ -1443,9 +1482,12 @@ async def create_live_child_version(
         provider = cached_provider_by_code(session, provider_code)
         if not provider or not provider.encrypted_api_key:
             raise RuntimeError(f"Provider {provider_code} 不可用")
+        if is_clone:
+            from backend.app.services.clone_jobs import clone_provider
+            provider = clone_provider(provider, params["aspect_ratio"], params["_clone_resolution"])
         input_urls = (
             [public_file_url(settings, path) for path in input_paths]
-            if provider_requires_public_urls(provider) and input_paths
+            if not is_clone and provider_requires_public_urls(provider) and input_paths
             else None
         )
         async with provider_slot(settings.max_provider_concurrency):
@@ -1562,6 +1604,13 @@ async def retry_failed_live_items(
     settings: Settings,
     cipher: ApiKeyCipher,
 ) -> None:
+    with session_factory() as session:
+        clone_job = session.get(GenerationJob, job_id)
+        is_clone = clone_job and json.loads(clone_job.params_json).get("business_type") == "clone"
+    if is_clone:
+        from backend.app.services.clone_jobs import run_clone_job
+        await run_clone_job(job_id, session_factory, settings, cipher, retry=True)
+        return
     with session_factory() as session:
         job = session.get(GenerationJob, job_id)
         if not job or job.dry_run:

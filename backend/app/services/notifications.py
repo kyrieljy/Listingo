@@ -45,7 +45,7 @@ def build_task_result_title(*, category: str, business_type: str | None = None, 
     webhook so the three channels can never drift apart.
     """
     if category == "batch":
-        domain_label = "A+详情批量" if business_type == "aplus" else "商品套图批量"
+        domain_label = "爆款复刻批量" if business_type == "clone" else "A+详情批量" if business_type == "aplus" else "商品套图批量"
     else:
         domain_label = "生图" if category == "generation" else "视频"
     if status == "succeeded":
@@ -112,7 +112,7 @@ def create_batch_result_notification_once(
     if existing:
         return existing
 
-    domain_label = "A+详情批量" if business_type == "aplus" else "商品套图批量"
+    domain_label = "爆款复刻批量" if business_type == "clone" else "A+详情批量" if business_type == "aplus" else "商品套图批量"
     title = build_task_result_title(category="batch", business_type=business_type, status=status)
     if status == "succeeded":
         body = f"你的{domain_label}任务已全部完成，可前往批量记录查看结果。"

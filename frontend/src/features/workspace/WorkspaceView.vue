@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type CSSProperties } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch, type CSSProperties } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { message } from 'ant-design-vue'
 import {
   AppstoreOutlined, BgColorsOutlined, CheckOutlined, ClockCircleOutlined, CloudUploadOutlined,
-  CloseOutlined, DownOutlined, HistoryOutlined, MenuFoldOutlined, PlusOutlined, RocketOutlined, ThunderboltOutlined, VideoCameraOutlined,
+  CloseOutlined, CopyOutlined, DownOutlined, HistoryOutlined, MenuFoldOutlined, PlusOutlined, ThunderboltOutlined, VideoCameraOutlined,
 } from '@ant-design/icons-vue'
 import BrandLogo from '../../components/BrandLogo.vue'
 import tumblerFeature from '../../assets/listingo-demo-tumbler-feature.webp'
@@ -13,9 +13,11 @@ import tumblerCommute from '../../assets/listingo-demo-tumbler-commute.webp'
 import tumblerSource from '../../assets/listingo-demo-tumbler-source.webp'
 import {
   apiErrorStatus, assistCopywriting, batchSelectionDownloadUrl, cancelJob, createJob, editItem, editItemText, generationDownloadUrl, getJob, listAplusGenerationJobs, listAplusPlanJobs, listJobs, ocrItemText, retryFailedItems, retryItem, uploadAsset, userFacingApiErrorMessage,
-  type AplusJob, type Asset, type DownloadFormat, type ImageTextEditLine, type Job, type JobItem,
+  type AplusJob, type Asset, type DownloadFormat, type ImageTextEditLine, type Job, type JobItem, type Version,
 } from '../../api/client'
 import ModelPreferencePicker from './ModelPreferencePicker.vue'
+import WorkspaceBatchEntry from './WorkspaceBatchEntry.vue'
+import WorkspaceGenerateButton from './WorkspaceGenerateButton.vue'
 import { modelPreferenceOptions, normalizeModelPreference } from './workspace-model'
 import APlusPhasePanel from './APlusPhasePanel.vue'
 import AccountModal from '../auth/AccountModal.vue'
@@ -27,6 +29,8 @@ import DemoPhasePanel from './DemoPhasePanel.vue'
 import InsufficientBeansModal from './InsufficientBeansModal.vue'
 import PricingModal from '../auth/PricingModal.vue'
 import ResultGrid from './ResultGrid.vue'
+import ReferencePreviewImage from './ReferencePreviewImage.vue'
+import { cloneReferencePreviewUrl } from './clone-result-reference'
 import UserMenu from '../auth/UserMenu.vue'
 import WatermarkDownloadMenu from './WatermarkDownloadMenu.vue'
 import { trackWorkspaceEvent } from './analytics'
@@ -39,9 +43,10 @@ import {
 } from './workspace-model'
 import { generationFailureMessageFor } from './generation-errors'
 
+const ClonePhasePanel = defineAsyncComponent(() => import('./ClonePhasePanel.vue'))
 const route = useRoute(); const router = useRouter(); const authStore = useAuthStore()
-const disabledPhaseKeys = new Set<PhaseKey>(['agent', 'video'])
-function isPhaseDisabled(key: PhaseKey): boolean { return disabledPhaseKeys.has(key) }
+const disabledPhaseKeys = new Set<PhaseKey>(['agent'])
+function isPhaseDisabled(key: PhaseKey): boolean { return disabledPhaseKeys.has(key) || (key === 'clone' && authStore.user?.role !== 'admin') }
 const phase = computed<PhaseKey>(() => phaseDefinitions.some((item) => item.key === route.params.phase && !isPhaseDisabled(item.key)) ? route.params.phase as PhaseKey : 'suite')
 const mobileOpen = ref(false); const uploading = ref(false); const generating = ref(false); const submittingGeneration = ref(false); const helping = ref(false); const cancelling = ref(false); const cancelRequested = ref(false)
 type HistoryEntry = Job | AplusJob
@@ -53,6 +58,9 @@ const batchSuiteResults = ref<BatchSuiteResultGroup[]>([])
 const historyOpen = ref(false); const previewOpen = ref(false); const scriptOpen = ref(false); const editOpen = ref(false); const textEditOpen = ref(false); const confirmOpen = ref(false); const activeItem = ref<JobItem | null>(null)
 const suiteBatchOpen = ref(false)
 const authOpen = ref(false); const accountOpen = ref(false); const accountInitialTab = ref<AccountInitialTab>('profile'); const pricingOpen = ref(false); const pricingInitialView = ref<'plans' | 'packs'>('plans')
+const clonePanel = ref<{ startNewTask: () => void; openHistory: () => void; applyResultVersion: (id: string, version: Version) => JobItem | null; referenceForItem: (id: string) => string | null } | null>(null)
+const activeResultFeature = ref<'suite' | 'clone'>('suite')
+const clonePreviewReferenceId = ref<string | null>(null)
 const aplusPanel = ref<HistoryPanelRef<AplusJob> | null>(null)
 const selected = ref<string[]>([]); const editInstruction = ref(''); const editSubmitting = ref(false)
 const suiteEditPlaceholder = '写下这次想调整的画面；不填则按当前版本重新生成。比如：让背景更清爽、主体位置微调、保留商品外观。'
@@ -137,7 +145,7 @@ const batchSuiteSelectedBatchItemIds = computed(() => batchSuiteResults.value.ma
 const batchSuiteAllSelected = computed(() => selectionScopeFullySelected(selected.value, batchSuiteSuccessfulIds.value))
 const suiteJobSuccessfulIds = computed(() => job.value?.items.filter((item) => item.status === 'succeeded' && currentItemUrl(item)).map((item) => item.id) ?? [])
 const suiteJobAllSelected = computed(() => selectionScopeFullySelected(selected.value, suiteJobSuccessfulIds.value))
-const activeItemIncludeWatermark = computed(() => activeItem.value ? suiteItemIncludeWatermark(activeItem.value.id) : includeWatermark.value)
+const activeItemIncludeWatermark = computed(() => activeItem.value && activeResultFeature.value === 'suite' ? suiteItemIncludeWatermark(activeItem.value.id) : includeWatermark.value)
 
 function selectionScopeFullySelected(selection: string[], ids: string[]): boolean {
   return ids.length > 0 && ids.every((id) => selection.includes(id))
@@ -568,6 +576,7 @@ async function loadPhaseHistory() {
   }
 }
 async function openHistoryDrawer() {
+  if (phase.value === 'clone') { clonePanel.value?.openHistory(); return }
   if (!authStore.isAuthenticated) return
   trackWorkspaceEvent({ event_name: 'workspace_history_click', event_type: 'click', business_type: phaseBusinessType(), feature_key: 'history' })
   historyOpen.value = true
@@ -611,6 +620,7 @@ function resetSuiteTask() {
   form.value = createDefaultWorkspaceForm()
 }
 function startNewTask() {
+  if (phase.value === 'clone') { clonePanel.value?.startNewTask(); return }
   historyOpen.value = false
   mobileOpen.value = false
   suppressedAutoRestorePhases.value = copyPhaseSet(suppressedAutoRestorePhases.value, phase.value)
@@ -816,15 +826,18 @@ function toggleSelected(id: string) {
   if (!item || item.status !== 'succeeded' || !currentItemUrl(item)) return
   selected.value = selected.value.includes(id) ? selected.value.filter((item) => item !== id) : [...selected.value, id]
 }
-function preview(item: JobItem) {
+function preview(item: JobItem, feature: 'suite' | 'clone' = 'suite') {
   if (item.status !== 'succeeded' || !currentItemUrl(item)) return
-  trackSuiteEvent('suite_result_preview', 'view', 'suite', { item_id: item.id, image_type: item.image_type })
-  activeItem.value = item
+  if (feature === 'suite') trackSuiteEvent('suite_result_preview', 'view', 'suite', { item_id: item.id, image_type: item.image_type })
+  activeResultFeature.value = feature
+  activeItem.value = feature === 'clone' ? { ...item } : item
+  clonePreviewReferenceId.value = feature === 'clone' ? clonePanel.value?.referenceForItem(item.id) ?? null : null
   previewOpen.value = true
 }
-function openEdit(item: JobItem) {
+function openEdit(item: JobItem, feature: 'suite' | 'clone' = 'suite') {
   if (item.status !== 'succeeded' || !currentItemUrl(item)) return
-  trackSuiteEvent('suite_edit_click', 'click', 'edit', { item_id: item.id, image_type: item.image_type })
+  if (feature === 'suite') trackSuiteEvent('suite_edit_click', 'click', 'edit', { item_id: item.id, image_type: item.image_type })
+  activeResultFeature.value = feature
   activeItem.value = item
   editInstruction.value = ''
   editOpen.value = true
@@ -832,10 +845,11 @@ function openEdit(item: JobItem) {
 function emptyTextLine(index = textEditLines.value.length): ImageTextEditLine {
   return { id: `manual-${Date.now()}-${index}`, index, original_text: '', text: '', bbox: null }
 }
-async function openTextEdit(item: JobItem) {
+async function openTextEdit(item: JobItem, feature: 'suite' | 'clone' = 'suite') {
   if (item.status !== 'succeeded' || !currentItemUrl(item)) return
   if (requireAuthForModelAction()) return
-  trackSuiteEvent('suite_text_edit_click', 'click', 'text_edit', { item_id: item.id, image_type: item.image_type })
+  if (feature === 'suite') trackSuiteEvent('suite_text_edit_click', 'click', 'text_edit', { item_id: item.id, image_type: item.image_type })
+  activeResultFeature.value = feature
   activeItem.value = item
   textEditOpen.value = true
   await nextTick()
@@ -859,7 +873,7 @@ async function openTextEdit(item: JobItem) {
   }
 }
 async function reloadTextEditLines() {
-  if (activeItem.value) await openTextEdit(activeItem.value)
+  if (activeItem.value) await openTextEdit(activeItem.value, activeResultFeature.value)
 }
 function addTextEditLine() {
   textEditLines.value = [...textEditLines.value, emptyTextLine()]
@@ -868,7 +882,14 @@ function removeTextEditLine(index: number) {
   const next = textEditLines.value.filter((_, offset) => offset !== index).map((line, offset) => ({ ...line, index: offset }))
   textEditLines.value = next.length ? next : [emptyTextLine(0)]
 }
-function openScript(item: JobItem) { activeItem.value = item; scriptOpen.value = true }
+function openScript(item: JobItem, feature: 'suite' | 'clone' = 'suite') { activeResultFeature.value = feature; activeItem.value = item; scriptOpen.value = true }
+
+function openCloneResultAction(action: 'preview' | 'edit' | 'text-edit' | 'script', item: JobItem) {
+  if (action === 'preview') preview(item, 'clone')
+  else if (action === 'edit') openEdit(item, 'clone')
+  else if (action === 'text-edit') void openTextEdit(item, 'clone')
+  else openScript(item, 'clone')
+}
 function scriptMarkdown(item: JobItem): string {
   let rawPrompt = item.prompt_text?.trim() || ''
   try {
@@ -884,14 +905,18 @@ function scriptMarkdown(item: JobItem): string {
   }
 }
 async function submitEdit() {
-  if (editSubmitting.value || !activeItem.value || (!job.value && !batchSuiteActive.value)) return
+  const clone = activeResultFeature.value === 'clone'
+  if (editSubmitting.value || !activeItem.value || (!clone && !job.value && !batchSuiteActive.value)) return
   if (requireAuthForModelAction()) return
   const activeItemId = activeItem.value.id
   const instruction = editInstruction.value.trim()
-  trackSuiteEvent('suite_edit_submit', 'submit', 'edit', { item_id: activeItemId, instruction_length: instruction.length })
+  if (!clone) trackSuiteEvent('suite_edit_submit', 'submit', 'edit', { item_id: activeItemId, instruction_length: instruction.length })
   editSubmitting.value = true
   try {
-    if (batchSuiteActive.value) {
+    if (clone) {
+      const version = await editItem(activeItemId, instruction)
+      activeItem.value = clonePanel.value?.applyResultVersion(activeItemId, version) ?? null
+    } else if (batchSuiteActive.value) {
       await editItem(activeItemId, instruction)
       activeItem.value = await refreshSuiteBatchGroupForItem(activeItemId)
     } else if (job.value) {
@@ -909,34 +934,29 @@ async function submitEdit() {
   }
 }
 async function submitTextEdit() {
-  if (!activeItem.value || (!job.value && !batchSuiteActive.value)) return
+  const clone = activeResultFeature.value === 'clone'
+  const item = activeItem.value
+  const suiteJobId = job.value?.id
+  if (textEditSubmitting.value || !item || (!clone && !suiteJobId && !batchSuiteActive.value)) return
   if (requireAuthForModelAction()) return
   const lines = textEditLines.value.map((line, index) => ({ ...line, index }))
-  if (!lines.some((line) => (line.original_text || '') !== (line.text || ''))) {
+  const changed = lines.filter(line => (line.original_text || '') !== (line.text || ''))
+  if (!changed.length) {
     message.warning('请至少修改一行文字')
     return
   }
-  trackSuiteEvent('suite_text_edit_submit', 'submit', 'text_edit', { item_id: activeItem.value.id, changed_lines: lines.filter((line) => (line.original_text || '') !== (line.text || '')).length })
-  if (batchSuiteActive.value) {
-    const activeItemId = activeItem.value.id
-    textEditSubmitting.value = true
-    try {
-      await editItemText(activeItemId, lines)
-      activeItem.value = await refreshSuiteBatchGroupForItem(activeItemId)
-      closeTextEdit()
-      message.success('文字已生成新版本')
-    } catch (error: unknown) {
-      handleRequestError(error, '文字编辑失败')
-    } finally {
-      textEditSubmitting.value = false
-    }
-    return
-  }
+  if (!clone) trackSuiteEvent('suite_text_edit_submit', 'submit', 'text_edit', { item_id: item.id, changed_lines: changed.length })
   textEditSubmitting.value = true
   try {
-    await editItemText(activeItem.value.id, lines)
-    job.value = await getJob(job.value.id)
-    activeItem.value = job.value.items.find((item) => item.id === activeItem.value?.id) ?? null
+    const version = await editItemText(item.id, lines)
+    if (clone) {
+      activeItem.value = clonePanel.value?.applyResultVersion(item.id, version) ?? null
+    } else if (batchSuiteActive.value) {
+      activeItem.value = await refreshSuiteBatchGroupForItem(item.id)
+    } else if (suiteJobId) {
+      job.value = await getJob(suiteJobId)
+      activeItem.value = job.value.items.find(row => row.id === item.id) ?? null
+    }
     closeTextEdit()
     message.success('文字已生成新版本')
   } catch (error: unknown) {
@@ -965,7 +985,7 @@ function download(format: DownloadFormat = 'zip') {
 function historyThumbnail(entry: HistoryEntry): string {
   const url = entry.items[0]?.versions.at(-1)?.url || entry.items[0]?.versions[0]?.url || ''
   if (url) return url
-  return phase.value === 'aplus' ? '/demo/video-backpack-showcase-01.png' : '/demo/tumbler-source.png'
+  return phase.value === 'aplus' ? '/demo/video-backpack-showcase-01.webp' : '/demo/tumbler-source.png'
 }
 function historySummary(entry: HistoryEntry): string {
   if (phase.value === 'aplus') return `${String(entry.params.platform || 'A+ 详情')} · ${entry.items.length || entry.count} 张`
@@ -1010,31 +1030,25 @@ async function openHistoryJob(entry: HistoryEntry) {
     />
     <nav class="phase-rail">
       <button v-for="(item,index) in phaseDefinitions" :key="item.key" :class="{ active: phase === item.key, disabled: isPhaseDisabled(item.key) }" :disabled="isPhaseDisabled(item.key)" :aria-disabled="isPhaseDisabled(item.key)" @click="navigate(item.key)">
-        <AppstoreOutlined v-if="item.key==='suite'" /><BgColorsOutlined v-else-if="item.key==='aplus'" /><VideoCameraOutlined v-else-if="item.key==='video'" /><ThunderboltOutlined v-else/>
+        <AppstoreOutlined v-if="item.key==='suite'" /><BgColorsOutlined v-else-if="item.key==='aplus'" /><CopyOutlined v-else-if="item.key==='clone'" /><ThunderboltOutlined v-else/>
         <span>{{ item.short }}</span>
         <small v-if="isPhaseDisabled(item.key)" class="phase-soon-badge">即将上线</small>
       </button>
     </nav>
     <KeepAlive>
-      <APlusPhasePanel v-if="phase==='aplus'" ref="aplusPanel" @open-pricing="openPricing" @require-auth="requireAuthForModelAction" />
+      <ClonePhasePanel v-if="phase==='clone'" ref="clonePanel" :include-watermark="includeWatermark" @require-auth="authOpen=true" @open-pricing="openPricing"
+        @result-action="openCloneResultAction" @update:include-watermark="updateIncludeWatermark" />
+      <APlusPhasePanel v-else-if="phase==='aplus'" ref="aplusPanel" @open-pricing="openPricing" @require-auth="requireAuthForModelAction" />
     </KeepAlive>
     <button v-if="phase==='suite'" class="mobile-config-trigger" @click="mobileOpen = true"><MenuFoldOutlined />参数</button>
     <div v-if="phase==='suite' && mobileOpen" class="mobile-scrim" @click="mobileOpen=false" />
     <aside v-if="phase==='suite'" class="config-panel" :class="{ 'mobile-open': mobileOpen }">
-      <button class="mobile-close" @click="mobileOpen=false">×</button>
+      <WorkspaceBatchEntry :locked="!authStore.canUseBatchGeneration" :hint="batchHostingHint" @open="onBatchHostingEntryClick" @close="mobileOpen=false" />
       <template v-if="phase==='suite'">
         <section class="form-section"><div class="section-title"><span>1</span><strong>上传商品图</strong><em>最多 {{ PRODUCT_IMAGE_UPLOAD_LIMIT }} 张</em></div>
           <label class="upload-zone" :class="{ disabled: uploadLimitReached || uploading }" :aria-disabled="uploadLimitReached || uploading"><input type="file" accept="image/png,image/jpeg,image/webp" multiple :disabled="uploadLimitReached || uploading" @change="filesSelected"/><CloudUploadOutlined/><b>{{ uploading ? '上传中…' : uploadLimitReached ? `最多上传 ${PRODUCT_IMAGE_UPLOAD_LIMIT} 张` : '点击或拖拽上传' }}</b><small>{{ uploadLimitReached ? '删除已有图片后可继续上传' : 'JPG / PNG / WebP · 单张不超过 15MB' }}</small></label>
           <div v-if="assets.length" class="uploaded-row"><div v-for="asset in assets" :key="asset.id"><img :src="asset.url" :alt="asset.original_name"/><button class="remove-uploaded-asset" type="button" aria-label="删除已上传商品图" @click="removeAsset(asset.id)"><CloseOutlined/></button></div></div>
           <button v-if="authStore.isAdmin && !assets.length" class="sample-button" @click="useSample">使用 Listingo 演示商品</button>
-          <a-tooltip :title="batchHostingHint">
-            <button
-              class="sample-button batch-hosting-entry"
-              type="button"
-              :class="{ 'batch-hosting-locked': !authStore.canUseBatchGeneration }"
-              @click="onBatchHostingEntryClick"
-            >批量生成托管</button>
-          </a-tooltip>
         </section>
         <section class="form-section">
           <div class="section-title"><span>2</span><strong>生成设置</strong></div>
@@ -1083,7 +1097,7 @@ async function openHistoryJob(entry: HistoryEntry) {
         </section>
         <div class="panel-footer">
           <button v-if="suiteJobActive && job?.status === 'queued'" class="secondary-action cancel-action" :disabled="cancelling" @click="cancelGeneration"><CloseOutlined/>{{ cancelling ? '取消中' : '取消任务' }}</button>
-          <button class="generate-button" :disabled="submittingGeneration || !assets.length || !inputValid || !customValid" @click="generate"><RocketOutlined/>{{ submittingGeneration ? '正在提交' : `开始生成 ${count} 张套图` }}</button>
+          <WorkspaceGenerateButton :count="count" :busy="submittingGeneration" :disabled="!assets.length || !inputValid || !customValid" @generate="generate" />
         </div>
       </template>
       <template v-else><section class="form-section demo-config"><div class="section-title"><span>1</span><strong>输入素材</strong></div><label class="upload-zone compact"><CloudUploadOutlined/><b>上传商品或参考素材</b><small>演示入口，不会上传到模型</small></label></section><section class="form-section"><div class="section-title"><span>2</span><strong>演示配置</strong></div><div class="field-grid"><label>目标平台<select><option>亚马逊</option><option>抖音海外商城</option></select></label><label>输出语言<select><option>简体中文</option><option>英语</option></select></label></div><textarea rows="5" value="突出通勤场景、简洁质感与易用性，生成可继续编辑的结果。"/></section><div class="demo-notice"><ThunderboltOutlined/><div><b>功能演示</b><p>表单、节点与状态可交互，二至四期不会调用模型。</p></div></div></template>
@@ -1176,20 +1190,30 @@ async function openHistoryJob(entry: HistoryEntry) {
           </div>
           <ResultGrid :show-script="authStore.isAdmin" :items="job.items" :selected="selected" :show-watermark="includeWatermark" :aspect-ratio="String(job.params.aspect_ratio || '')" @toggle="toggleSelected" @edit="openEdit" @text-edit="openTextEdit" @preview="preview" @retry="retrySingleItem" @script="openScript"/>
         </div>
-        <div v-else class="empty-preview suite-empty-preview"><div class="preview-copy"><span>LISTINGO PRODUCT SUITE</span><h2>一件商品，生成一整套<br/>可直接上架的视觉内容</h2><p>基于商品图与销售目标自动规划画面职责，从主图、场景图到卖点证明，保持产品一致。</p></div><div class="demo-mosaic"><figure v-for="(image,index) in demoImages" :key="image"><img :src="image" alt="Listingo 演示套图" decoding="async"/><figcaption>{{ ['首屏主视觉','真实使用场景','通勤生活方式','标准商品主图'][index] }}</figcaption></figure></div><div class="empty-hint"><CloudUploadOutlined/><span>从左侧上传商品图开始</span></div></div>
+        <div v-else class="empty-preview suite-empty-preview"><div class="preview-copy"><span>LISTINGO PRODUCT SUITE</span><h2>一件商品，生成一整套<br/>可直接上架的视觉内容</h2><p>基于商品图与销售目标自动规划画面职责，从主图、场景图到卖点证明，保持产品一致。</p></div><div class="demo-mosaic"><figure v-for="(image,index) in demoImages" :key="image"><img :src="image" alt="" decoding="async"/><figcaption>{{ ['首屏主视觉','真实使用场景','通勤生活方式','标准商品主图'][index] }}</figcaption></figure></div><div class="empty-hint"><CloudUploadOutlined/><span>从左侧上传商品图开始</span></div></div>
       </template>
     </main>
     <main v-else-if="phase==='agent'" class="preview-canvas"><DemoPhasePanel :phase="phase"/></main>
     <BatchHostingModal v-model:open="suiteBatchOpen" business-type="suite" :suite-form="form" @select-history="openSuiteBatchSelection" @require-auth="requireAuthForModelAction" />
     <a-drawer v-model:open="historyOpen" :title="historyTitle" width="420"><div class="history-list"><button v-for="entry in history" :key="entry.id" @click="openHistoryJob(entry)"><img :src="historyThumbnail(entry)" alt="历史缩略图"/><span><b>{{ historySummary(entry) }}</b><small><ClockCircleOutlined/>{{ new Date(entry.created_at).toLocaleString() }}</small><em>{{ entry.status }} · {{ entry.dry_run ? 'Dryrun' : 'Live' }}</em></span></button><p v-if="!history.length">{{ historyEmptyText }}</p></div></a-drawer>
-    <a-modal v-model:open="previewOpen" title="结果预览" :footer="null" width="720">
-      <div class="modal-watermark-frame">
-        <span class="image-watermark-box modal-image-watermark-box">
-          <img class="modal-preview" :src="currentPreview" alt="结果预览" />
-          <img v-if="activeItemIncludeWatermark" class="ai-watermark-overlay modal-watermark-overlay" src="/watermarks/ai-generated-badge-v2.svg" alt="" aria-hidden="true" />
-        </span>
+    <a-modal v-model:open="previewOpen" title="结果预览" :footer="null" :width="activeResultFeature === 'clone' ? 1180 : 720">
+      <div :class="{ 'clone-preview-comparison': activeResultFeature === 'clone' }">
+        <section v-if="activeResultFeature === 'clone'" class="clone-preview-reference">
+          <h3>参考图</h3>
+          <ReferencePreviewImage v-if="clonePreviewReferenceId" :src="cloneReferencePreviewUrl(clonePreviewReferenceId,true)" />
+          <p v-else class="clone-preview-missing">参考图信息暂不可用</p>
+        </section>
+        <section class="clone-preview-generated">
+          <h3 v-if="activeResultFeature === 'clone'">生成结果</h3>
+          <div class="modal-watermark-frame">
+            <span class="image-watermark-box modal-image-watermark-box">
+              <img class="modal-preview" :src="currentPreview" alt="结果预览" />
+              <img v-if="activeItemIncludeWatermark" class="ai-watermark-overlay modal-watermark-overlay" src="/watermarks/ai-generated-badge-v2.svg" alt="" aria-hidden="true" />
+            </span>
+          </div>
+          <div class="version-strip"><button v-for="version in activeItem?.versions" :key="version.id" @click="activeItem && (activeItem.current_version_id=version.id)">V{{ version.version_no }} · {{ version.instruction }}</button></div>
+        </section>
       </div>
-      <div class="version-strip"><button v-for="version in activeItem?.versions" :key="version.id" @click="activeItem && (activeItem.current_version_id=version.id)">V{{ version.version_no }} · {{ version.instruction }}</button></div>
     </a-modal>
     <a-modal v-if="authStore.isAdmin" v-model:open="scriptOpen" title="图片脚本" :footer="null" width="760"><div v-if="activeItem" class="aplus-script-preview" v-html="renderMarkdown(activeItemScript)" /></a-modal>
     <a-modal v-model:open="editOpen" title="二次编辑" ok-text="重新生成" cancel-text="取消" :confirm-loading="editSubmitting" @ok="submitEdit"><div class="edit-dialog"><img :src="currentPreview" alt="当前版本"/><label>修改要求<textarea v-model="editInstruction" rows="5" :placeholder="suiteEditPlaceholder"/></label></div></a-modal>
@@ -1212,3 +1236,13 @@ async function openHistoryJob(entry: HistoryEntry) {
 
 <style src="./workspace.css" />
 <style src="./workspace-suite.css" />
+
+<style scoped>
+.clone-preview-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.clone-preview-comparison section { min-width: 0; display: flex; flex-direction: column; }
+.clone-preview-comparison h3 { margin: 0 0 8px; color: #596170; font-size: 13px; }
+.clone-preview-comparison :deep(.reference-preview-frame), .clone-preview-comparison .modal-watermark-frame { flex: 1; min-height: 220px; background: #f3f4f6; }
+.clone-preview-comparison :deep(.reference-preview-frame > img) { max-height: 60vh; }
+.clone-preview-missing { flex: 1; display: grid; place-items: center; margin: 0; min-height: 220px; background: #f3f4f6; color: #8b93a2; }
+@media (max-width: 640px) { .clone-preview-comparison { grid-template-columns: minmax(0, 1fr); } .clone-preview-comparison :deep(.reference-preview-frame > img), .clone-preview-comparison .modal-preview { max-height: 36vh; } }
+</style>

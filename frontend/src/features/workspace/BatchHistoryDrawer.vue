@@ -5,6 +5,7 @@ import { message } from 'ant-design-vue'
 import {
   createBatchValidationFixtures,
   cancelBatchJob,
+  retryFailedBatchJob,
   getBatchJob,
   listBatchJobs,
   apiErrorStatus,
@@ -31,10 +32,18 @@ const checkedItemIds = ref<Set<string>>(new Set())
 const loading = ref(false)
 const fixtureLoading = ref(false)
 const cancelling = ref(false)
+const retrying = ref(false)
+async function retrySelectedClone() {
+  if (!selected.value || retrying.value) return
+  retrying.value = true
+  try { selected.value = await retryFailedBatchJob(selected.value.id); await refresh(false) }
+  catch (error) { message.error(userFacingApiErrorMessage(error)) }
+  finally { retrying.value = false }
+}
 let pollTimer: ReturnType<typeof window.setInterval> | null = null
 
 const visibleJobs = computed(() => jobs.value.filter((job) => job.business_type === props.businessType))
-const businessLabel = computed(() => props.businessType === 'aplus' ? 'A+详情' : '商品套图')
+const businessLabel = computed(() => props.businessType === 'clone' ? '爆款复刻' : props.businessType === 'aplus' ? 'A+详情' : '商品套图')
 const selectedCount = computed(() => checkedItemIds.value.size)
 
 watch(() => props.open, (open) => {
@@ -110,7 +119,7 @@ async function openDetail(id: string) {
 }
 
 function taskSelectable(item: BatchItem): boolean {
-  if (props.businessType === 'suite') return Boolean(item.generation_job_id)
+  if (props.businessType !== 'aplus') return Boolean(item.generation_job_id)
   return Boolean(item.aplus_generation_job_id)
 }
 
@@ -242,17 +251,20 @@ function thumbFor(item: BatchItem): string {
 </script>
 
 <template>
-  <a-drawer :open="open" width="600" class="batch-history-drawer" @update:open="emit('update:open', $event)">
+  <a-drawer :open="open" width="min(600px, 100vw)" class="batch-history-drawer" @update:open="emit('update:open', $event)">
     <template #title>
       <span class="batch-history-title"><ClockCircleOutlined />批量托管记录 · {{ businessLabel }}</span>
     </template>
 
     <div class="batch-history-actions">
+      <template v-if="businessType !== 'clone'">
       <button type="button" class="ghost-action" :disabled="fixtureLoading" @click="createFixtures">
         <LoadingOutlined v-if="fixtureLoading" spin />
         <ExperimentOutlined v-else />
         生成验证用例
       </button>
+      </template>
+      <button v-if="businessType==='clone' && selected && ['failed','partial_failed'].includes(selected.status)" class="ghost-action" :disabled="retrying" @click="retrySelectedClone">重试失败图片</button>
       <button type="button" class="primary-action" :disabled="selectedCount === 0" @click="viewChecked">
         <EyeOutlined />查看选中 {{ selectedCount ? `(${selectedCount})` : '' }}
       </button>

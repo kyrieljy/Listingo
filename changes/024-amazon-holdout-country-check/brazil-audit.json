@@ -1,0 +1,7 @@
+{
+  "country": "br",
+  "cases": 5,
+  "manifest_sha256": "e866d4c6fc5d85231cded6549cbc3dd86451dbb05be7cec003169b28a60aa4b7",
+  "implementation_sha256": "d784e9516964d9d91140c42345d4e84c3820831c303cd30cf768f9a881e0ead5",
+  "note": "Brazil supplement; original US and country manifests unchanged; frozen before first Brazil request"
+}

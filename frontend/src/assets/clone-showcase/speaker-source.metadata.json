@@ -1,0 +1,21 @@
+{
+  "tool": "official built-in image_gen",
+  "model_version": "not exposed by tool",
+  "operation": "transparent background edit",
+  "source_image": "source-original.png",
+  "generated_original": "C:\\Users\\54901\\.codex\\generated_images\\01a230eb-5288-7842-833a-07af206b2317\\exec-dd3f1e58-ebde-432d-ba9c-9d2cbc327e8b.png",
+  "project_png": "speaker-transparent-original.png",
+  "prompt": "Remove background from exact source photograph. Preserve full product identity, pose and all physical details. Remove ground shadow. Genuine alpha transparency, no checkerboard, no background, clean antialiased edges, no colored or white halos.",
+  "validation": {
+    "png_mode": "RGBA",
+    "png_alpha_extrema": [
+      0,
+      255
+    ],
+    "webp_mode": "RGBA",
+    "webp_alpha_extrema": [
+      0,
+      255
+    ]
+  }
+}

@@ -17,6 +17,7 @@ import MonitoringLineChart from './MonitoringLineChart.vue'
 import MonitoringPager from './MonitoringPager.vue'
 import SharePieChart from './SharePieChart.vue'
 import UserDrilldownPanel from './UserDrilldownPanel.vue'
+import LinkParserPanel from './LinkParserPanel.vue'
 import {
   businessPrototypeData,
   defaultMonitoringFilters,
@@ -217,6 +218,8 @@ function timeText(value: unknown): string {
         <button type="button" :disabled="loading" @click="refresh"><ReloadOutlined />{{ loading ? '刷新中' : '刷新' }}</button>
       </div>
     </header>
+
+    <LinkParserPanel v-if="!prototypeMode" :mode="kind" />
 
     <div v-if="monitoringError" class="monitoring-error-state" role="alert">
       <b>监控模块暂不可用</b>

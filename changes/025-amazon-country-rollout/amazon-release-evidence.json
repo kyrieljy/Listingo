@@ -1,0 +1,74 @@
+{
+  "sites": {
+    "amazon_us": {
+      "enabled": true,
+      "version": "amazon-us-v1",
+      "status": "public_gallery_repeat_verified",
+      "checked_date": "2026-12-01",
+      "rounds": 3,
+      "inputs": 31,
+      "raw_usable_rate": 90.32,
+      "first_pass_valid_cases": 28,
+      "first_pass_valid_repeat_complete_rate": 98.81,
+      "p95_seconds": 11.22,
+      "formal_labelled_quality_accepted": false,
+      "evidence": "changes/025-amazon-country-rollout/result.md"
+    },
+    "amazon_uk": {
+      "enabled": true,
+      "version": "amazon-uk-v1",
+      "status": "public_gallery_repeat_verified",
+      "checked_date": "2026-12-01",
+      "rounds": 3,
+      "inputs": 30,
+      "raw_usable_rate": 80.0,
+      "first_pass_valid_cases": 24,
+      "first_pass_valid_repeat_complete_rate": 100.0,
+      "p95_seconds": 21.22,
+      "formal_labelled_quality_accepted": false,
+      "evidence": "changes/025-amazon-country-rollout/result.md"
+    },
+    "amazon_de": {
+      "enabled": true,
+      "version": "amazon-de-v1",
+      "status": "public_gallery_repeat_verified",
+      "checked_date": "2026-12-01",
+      "rounds": 3,
+      "inputs": 30,
+      "raw_usable_rate": 93.33,
+      "first_pass_valid_cases": 28,
+      "first_pass_valid_repeat_complete_rate": 100.0,
+      "p95_seconds": 19.19,
+      "formal_labelled_quality_accepted": false,
+      "evidence": "changes/025-amazon-country-rollout/result.md"
+    },
+    "amazon_jp": {
+      "enabled": true,
+      "version": "amazon-jp-v1",
+      "status": "public_gallery_repeat_verified",
+      "checked_date": "2026-12-01",
+      "rounds": 3,
+      "inputs": 30,
+      "raw_usable_rate": 90.0,
+      "first_pass_valid_cases": 27,
+      "first_pass_valid_repeat_complete_rate": 100.0,
+      "p95_seconds": 10.16,
+      "formal_labelled_quality_accepted": false,
+      "evidence": "changes/025-amazon-country-rollout/result.md"
+    },
+    "amazon_br": {
+      "enabled": true,
+      "version": "amazon-br-v1",
+      "status": "public_gallery_repeat_verified",
+      "checked_date": "2026-12-01",
+      "rounds": 3,
+      "inputs": 30,
+      "raw_usable_rate": 96.67,
+      "first_pass_valid_cases": 29,
+      "first_pass_valid_repeat_complete_rate": 100.0,
+      "p95_seconds": 21.83,
+      "formal_labelled_quality_accepted": false,
+      "evidence": "changes/025-amazon-country-rollout/result.md"
+    }
+  }
+}

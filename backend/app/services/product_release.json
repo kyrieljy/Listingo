@@ -1,0 +1,289 @@
+{
+  "sites": {
+    "temu_us": {
+      "version": "everyinfra-temu-us-v3",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "failed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "本机实测一次读取 26 个规格及 27 张可选图片。地区及单规格完整套图仍待核验，结果为部分。"
+    },
+    "temu_uk": {
+      "version": "everyinfra-temu-uk-v3",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "规格配图与去重已启用管理员试用。完整单规格图库与地区仍待核验。"
+    },
+    "temu_de": {
+      "version": "everyinfra-temu-de-v3",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "规格配图与去重已启用管理员试用。完整单规格图库与地区仍待核验。"
+    },
+    "temu_jp": {
+      "version": "everyinfra-temu-jp-v3",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "规格配图与去重已启用管理员试用。完整单规格图库与地区仍待核验。"
+    },
+    "temu_br": {
+      "version": "everyinfra-temu-br-v3",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "规格配图与去重已启用管理员试用。完整单规格图库与地区仍待核验。"
+    },
+    "taobao_cn": {
+      "version": "everyinfra-taobao-cn-v1",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "已落库 2 张，待独立核对商品页轮播"
+    },
+    "tmall_cn": {
+      "version": "everyinfra-tmall-cn-v1",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "已落库 5 张，待独立核对商品页轮播"
+    },
+    "1688_cn": {
+      "version": "everyinfra-1688-cn-v1",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "已落库 5 张，待独立核对商品页轮播"
+    },
+    "jd_cn": {
+      "version": "everyinfra-jd-cn-v1",
+      "algorithm": "passed",
+      "regression": "pending",
+      "network": "failed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "已落库 7 张，VARIANT_GALLERY_UNVERIFIED"
+    },
+    "aliexpress_global": {
+      "version": "everyinfra-aliexpress-global-v1",
+      "algorithm": "passed",
+      "regression": "pending",
+      "network": "failed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "已落库 4 张，VARIANT_GALLERY_UNVERIFIED"
+    },
+    "xianyu_cn": {
+      "version": "everyinfra-xianyu-cn-v1",
+      "algorithm": "passed",
+      "regression": "pending",
+      "network": "failed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "本机样本未返回可用商品相册，保留管理员试用。"
+    },
+    "ebay_us": {
+      "version": "everyinfra-ebay-us-v1",
+      "algorithm": "passed",
+      "regression": "pending",
+      "network": "passed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "商品页轮播 11 张与供方返回图片 ID 和顺序一致，完成一条管理员内测"
+    },
+    "etsy_us": {
+      "version": "everyinfra-etsy-us-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "passed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "单样本在本机落库 11 张，完整套图待独立验收。"
+    },
+    "olx_br": {
+      "version": "everyinfra-olx-br-v1",
+      "algorithm": "passed",
+      "regression": "pending",
+      "network": "passed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "单样本在本机落库 5 张，完整套图待独立验收。"
+    },
+    "shopee_id": {
+      "version": "everyinfra-shopee-id-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "passed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "单样本在本机落库 9 张，完整套图待独立验收。"
+    },
+    "walmart_us": {
+      "version": "everyinfra-walmart-us-v3",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "failed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "原样本已复测，可读取一张经核实主图，供应商完整套图待核验。"
+    },
+    "craigslist_us": {
+      "version": "everyinfra-craigslist-us-v1",
+      "algorithm": "passed",
+      "regression": "pending",
+      "network": "failed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "已落库 0 张，PRODUCT_MISMATCH"
+    },
+    "dewu_cn": {
+      "version": "everyinfra-dewu-cn-v1",
+      "algorithm": "passed",
+      "regression": "pending",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "已落库 6 张，待独立核对商品页轮播"
+    },
+    "pinduoduo_cn": {
+      "version": "everyinfra-pinduoduo-cn-v1",
+      "network": "failed",
+      "note": "EveryInfra 公开目录暂无可用商品详情接口"
+    },
+    "ebay_de": {
+      "version": "everyinfra-ebay-de-v1",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    },
+    "ebay_uk": {
+      "version": "everyinfra-ebay-uk-v1",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    },
+    "shopee_br": {
+      "version": "everyinfra-shopee-br-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    },
+    "shopee_mx": {
+      "version": "everyinfra-shopee-mx-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    },
+    "shopee_my": {
+      "version": "everyinfra-shopee-my-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    },
+    "shopee_ph": {
+      "version": "everyinfra-shopee-ph-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    },
+    "shopee_sg": {
+      "version": "everyinfra-shopee-sg-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "passed",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "单样本在本机落库 9 张，完整套图待独立验收。"
+    },
+    "shopee_th": {
+      "version": "everyinfra-shopee-th-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    },
+    "shopee_tw": {
+      "version": "everyinfra-shopee-tw-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    },
+    "shopee_vn": {
+      "version": "everyinfra-shopee-vn-v2",
+      "algorithm": "passed",
+      "regression": "passed",
+      "network": "pending",
+      "stability": "pending",
+      "quality": "pending",
+      "server": "pending",
+      "note": "官方目录允许的管理员试用站点；待站点独立联网验证。"
+    }
+  }
+}

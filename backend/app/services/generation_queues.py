@@ -155,6 +155,10 @@ class GenerationQueueScheduler:
                     name=f"generation-queue-{kind}",
                 )
 
+    @property
+    def workers_running(self) -> bool:
+        return all(kind in self._worker_tasks and not self._worker_tasks[kind].done() for kind in QUEUE_KINDS)
+
     async def stop(self) -> None:
         self._stopping.set()
         tasks = list(self._worker_tasks.values())

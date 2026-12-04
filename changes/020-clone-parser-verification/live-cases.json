@@ -1,0 +1,30 @@
+[
+  {
+    "id": "amazon-candidate",
+    "platform": "amazon",
+    "url": "https://www.amazon.com/dp/B09VFHTBT7",
+    "source": "https://www.reddit.com/r/HelpMeFind/comments/16uvvcb",
+    "note": "公开搜索找到的候选商品链接，商品当前存活性及完整图库未人工确认。"
+  },
+  {
+    "id": "temu-candidate",
+    "platform": "temu",
+    "url": "https://www.temu.com/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "source": "https://www.temu.com/1pc-personalized-dults-tumbler-with-name-custom--1-1-design-304-stainless-steel-g-601101570944729.html",
+    "note": "公开搜索收录的商品页面，完整图库未人工确认。"
+  },
+  {
+    "id": "taobao-candidate",
+    "platform": "taobao",
+    "url": "https://item.taobao.com/item.htm?id=989353253481",
+    "source": "https://www.de18.com/edu/article/1293.html",
+    "note": "公开文章中的候选商品链接，商品当前存活性及完整图库未人工确认。"
+  },
+  {
+    "id": "1688-candidate",
+    "platform": "1688",
+    "url": "https://detail.1688.com/offer/915539170209.html",
+    "source": "https://www.youtube.com/watch?v=Xy_lGAqXPH8",
+    "note": "公开商家视频展示的 offerId 转为标准详情页，商品当前存活性及完整图库未人工确认。"
+  }
+]
